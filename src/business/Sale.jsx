@@ -1,19 +1,25 @@
-
+import { Link } from "react-router";
 import "./sale.css";
 
 function Sale() {
     return (
         <div className="sale-page">
             <div className="sale-header">
-                <h2>Sales</h2>
+                <h2>Sale</h2>
 
-                <button
-                    type="button"
-                    className="pdf-btn"
-                    title="Download Sales PDF"
-                >
-                    <span>↓</span> Download PDF
-                </button>
+                <div className="sale-header-actions">
+                    <Link to={"/materials"} className="sale-nav-link">
+                        Raw Materials →
+                    </Link>
+
+                    <button
+                        type="button"
+                        className="sale-pdf-btn"
+                        title="Download Purchase PDF"
+                    >
+                        <span>↓</span> PDF
+                    </button>
+                </div>
             </div>
 
             <form className="sale-form">

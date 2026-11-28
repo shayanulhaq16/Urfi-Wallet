@@ -235,3 +235,29 @@
     font-size: 12px;
   }
 }
+.raw-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.raw-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: #14221a;
+  color: #c5d3c9;
+  border: 1px solid #354b3c;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.raw-nav-link:hover {
+  background: #1d3427;
+  color: #5ce0a0;
+  border-color: #16a36a;
+}

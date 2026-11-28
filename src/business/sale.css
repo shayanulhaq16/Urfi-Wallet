@@ -251,7 +251,9 @@
   flex: 1;
 }
 
-.pdf-btn {
+/* ===== PDF BUTTON ===== */
+
+.sale-pdf-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -266,14 +268,13 @@
   transition: 0.2s ease;
 }
 
-.pdf-btn span {
-  font-size: 16px;
-}
-
-.pdf-btn:hover {
+.sale-pdf-btn:hover {
   background: #15945e;
   color: white;
-  border-color: #20b879;
+}
+
+.sale-pdf-btn span {
+  font-size: 16px;
 }
 
 @media (max-width: 650px) {
@@ -285,4 +286,30 @@
     padding: 6px 9px;
     font-size: 11px;
   }
+}
+.sale-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sale-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: #14221a;
+  color: #c5d3c9;
+  border: 1px solid #354b3c;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.sale-nav-link:hover {
+  background: #1d3427;
+  color: #5ce0a0;
+  border-color: #16a36a;
 }
