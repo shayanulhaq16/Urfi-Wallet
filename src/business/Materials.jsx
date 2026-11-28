@@ -11,7 +11,7 @@ function Materials() {
         <h2>Raw Materials</h2>
 
         <div className="raw-header-actions">
-          <Link to={"/"} className="raw-nav-link">
+          <Link to={"/sale"} className="raw-nav-link">
             Sale →
           </Link>
 
