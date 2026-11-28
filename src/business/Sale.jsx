@@ -1,0 +1,90 @@
+
+import "./sale.css";
+
+function Sale() {
+    return (
+        <div className="sale-page">
+            <h2>Sales</h2>
+
+            <form className="sale-form">
+                <label>
+                    Customer Name
+                    <input type="text" placeholder="Customer name" />
+                </label>
+
+                <label>
+                    Product Name
+                    <input type="text" placeholder="e.g. Tea" />
+                </label>
+
+                <label>
+                    Quantity
+                    <input type="text" placeholder="e.g. 2 dozen, 5 carton" />
+                </label>
+
+                <label>
+                    Current Price
+                    <input type="number" placeholder="0" />
+                </label>
+
+                <label>
+                    Previous Balance
+                    <input type="number" placeholder="0" />
+                </label>
+
+                <label>
+                    Total Balance
+                    <input type="number"placeholder="0"/>
+                </label>
+
+                <label>
+                    Received Amount
+                    <input type="number" placeholder="0" />
+                </label>
+
+                <button type="button">Add Sale</button>
+            </form>
+
+            <table className="sale-table">
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Previous Balance</th>
+                        <th>Received</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Ahmed</td>
+                        <td>Tea</td>
+                        <td>2 dozen</td>
+                        <td>50</td>
+                        <td>500</td>
+                        <td>200</td>
+                        <td>100</td>
+                    </tr>
+
+                    <tr>
+                        <td>Ali</td>
+                        <td>Biscuit</td>
+                        <td>3 carton</td>
+                        <td>20</td>
+                        <td>300</td>
+                        <td>100</td>
+                        <td>60</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    );
+}
+
+export default Sale;
+
+
+// i have to make product name field selection box
