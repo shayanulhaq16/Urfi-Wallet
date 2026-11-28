@@ -4,7 +4,17 @@ import "./sale.css";
 function Sale() {
     return (
         <div className="sale-page">
-            <h2>Sales</h2>
+            <div className="sale-header">
+                <h2>Sales</h2>
+
+                <button
+                    type="button"
+                    className="pdf-btn"
+                    title="Download Sales PDF"
+                >
+                    <span>↓</span> Download PDF
+                </button>
+            </div>
 
             <form className="sale-form">
                 <label>
@@ -34,7 +44,7 @@ function Sale() {
 
                 <label>
                     Total Balance
-                    <input type="number"placeholder="0"/>
+                    <input type="number" placeholder="0" />
                 </label>
 
                 <label>
@@ -45,41 +55,44 @@ function Sale() {
                 <button type="button">Add Sale</button>
             </form>
 
-            <table className="sale-table">
-                <thead>
-                    <tr>
-                        <th>Customer</th>
-                        <th>Product</th>
-                        <th>Quantity</th>
-                        <th>Price</th>
-                        <th>Previous Balance</th>
-                        <th>Received</th>
-                        <th>Total</th>
-                    </tr>
-                </thead>
+            <div className="sale-table-wrapper">
 
-                <tbody>
-                    <tr>
-                        <td>Ahmed</td>
-                        <td>Tea</td>
-                        <td>2 dozen</td>
-                        <td>50</td>
-                        <td>500</td>
-                        <td>200</td>
-                        <td>100</td>
-                    </tr>
+                <table className="sale-table">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Previous Balance</th>
+                            <th>Received</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
 
-                    <tr>
-                        <td>Ali</td>
-                        <td>Biscuit</td>
-                        <td>3 carton</td>
-                        <td>20</td>
-                        <td>300</td>
-                        <td>100</td>
-                        <td>60</td>
-                    </tr>
-                </tbody>
-            </table>
+                    <tbody>
+                        <tr>
+                            <td>Ahmed</td>
+                            <td>Tea</td>
+                            <td>2 dozen</td>
+                            <td>50</td>
+                            <td>500</td>
+                            <td>200</td>
+                            <td>100</td>
+                        </tr>
+
+                        <tr>
+                            <td>Ali</td>
+                            <td>Biscuit</td>
+                            <td>3 carton</td>
+                            <td>20</td>
+                            <td>300</td>
+                            <td>100</td>
+                            <td>60</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     );
 }
