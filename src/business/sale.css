@@ -157,6 +157,14 @@
   border-bottom: none;
 }
 
+.sale-form input[readonly] {
+  background: #1d3427;
+  color: #5ce0a0;
+  border-color: #20b879;
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
 /* ===== RESPONSIVE DESIGN ===== */
 
 @media (max-width: 650px) {
@@ -190,5 +198,91 @@
   .sale-table td {
     padding: 12px 8px;
     font-size: 12px;
+  }
+}
+
+
+/* TABLE RESPONSIVE FIX */
+
+.sale-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sale-table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Mobile Screens */
+
+@media (max-width: 650px) {
+  .sale-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .sale-table {
+    min-width: 750px;
+  }
+
+  .sale-table th,
+  .sale-table td {
+    white-space: nowrap;
+    padding: 13px 12px;
+  }
+}
+
+/* Compact Sales Header */
+
+.sale-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.sale-header h2 {
+  margin: 0;
+  flex: 1;
+}
+
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: #1d3427;
+  color: #5ce0a0;
+  border: 1px solid #365541;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pdf-btn span {
+  font-size: 16px;
+}
+
+.pdf-btn:hover {
+  background: #15945e;
+  color: white;
+  border-color: #20b879;
+}
+
+@media (max-width: 650px) {
+  .sale-header {
+    margin-bottom: 20px;
+  }
+
+  .pdf-btn {
+    padding: 6px 9px;
+    font-size: 11px;
   }
 }
