@@ -7,6 +7,8 @@
 
 
 
+.env ko .gitignore me dalna ha
 
+signup ka bhi page banana ha
 
 after completing it, i will learn electron to  convert it into software.
