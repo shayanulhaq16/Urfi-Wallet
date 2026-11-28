@@ -157,6 +157,14 @@
   border-bottom: none;
 }
 
+.sale-form input[readonly] {
+  background: #1d3427;
+  color: #5ce0a0;
+  border-color: #20b879;
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
 /* ===== RESPONSIVE DESIGN ===== */
 
 @media (max-width: 650px) {

@@ -44,7 +44,11 @@ function Sale() {
 
                 <label>
                     Total Balance
-                    <input type="number" placeholder="0" />
+                    <input
+                        type="number"
+                        placeholder="Auto calculated"
+                        readOnly
+                    />
                 </label>
 
                 <label>

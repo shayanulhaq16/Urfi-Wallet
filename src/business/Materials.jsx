@@ -1,0 +1,149 @@
+
+import "./materials.css";
+
+function Materials() {
+  return (
+    <div className="raw-page">
+
+      {/* Header */}
+      <div className="raw-header">
+        <h2>Raw Materials</h2>
+
+        <button
+          type="button"
+          className="raw-pdf-btn"
+          title="Download Purchase PDF"
+        >
+          <span>↓</span> PDF
+        </button>
+      </div>
+
+      {/* Purchase Form */}
+      <form className="raw-form">
+
+        <label>
+          Supplier Name
+          <input
+            type="text"
+            placeholder="Supplier name"
+          />
+        </label>
+
+        <label>
+          Material Name
+          <input
+            type="text"
+            placeholder="e.g. Sugar, Flour, Oil"
+          />
+        </label>
+
+        <label>
+          Quantity
+          <input
+            type="text"
+            placeholder="e.g. 5 Bags, 10 KG"
+          />
+        </label>
+
+        <label>
+          Price
+          <input
+            type="number"
+            placeholder="0"
+            min="0"
+          />
+        </label>
+
+        <label>
+          Previous Balance
+          <input
+            type="number"
+            placeholder="0"
+            min="0"
+          />
+        </label>
+
+        <label>
+          Total Balance
+          <input
+            type="number"
+            placeholder="Auto calculated"
+            readOnly
+          />
+        </label>
+
+        <label>
+          Paid Amount
+          <input
+            type="number"
+            placeholder="0"
+            min="0"
+          />
+        </label>
+
+        <label>
+          Remaining Balance
+          <input
+            type="number"
+            placeholder="Auto calculated"
+            readOnly
+          />
+        </label>
+
+        <button type="submit" className="raw-add-btn">
+          Add Purchase
+        </button>
+
+      </form>
+
+      {/* Purchase Table */}
+      <div className="raw-table-wrapper">
+
+        <table className="raw-table">
+
+          <thead>
+            <tr>
+              <th>Supplier</th>
+              <th>Material</th>
+              <th>Quantity</th>
+              <th>Price</th>
+              <th>Previous</th>
+              <th>Total</th>
+              <th>Paid</th>
+              <th>Remaining</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Ali Traders</td>
+              <td>Sugar</td>
+              <td>5 Bags</td>
+              <td>5000</td>
+              <td>1000</td>
+              <td>6000</td>
+              <td>4000</td>
+              <td>2000</td>
+            </tr>
+
+            <tr>
+              <td>Ahmed Store</td>
+              <td>Flour</td>
+              <td>10 KG</td>
+              <td>2000</td>
+              <td>500</td>
+              <td>2500</td>
+              <td>2500</td>
+              <td>0</td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+  );
+}
+
+export default Materials;
