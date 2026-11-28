@@ -1,10 +1,44 @@
 import "./login.css";
+import supabase from "../credentials";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 
 function Login() {
+
+  const [email, setEmail] = useState(undefined)
+  const [password, setPassword] = useState(undefined)
+
+  const navigate = useNavigate()
+
+  const signIn = async () => {
+
+    if (email && password) {
+
+      try {
+
+        const { error } = await supabase.auth.signInWithPassword({
+          email: email,
+          password: password,
+        })
+
+        if (error) {
+          console.log(error);
+        } else {
+          navigate("/sale")
+        }
+
+      } catch (error) {
+        alert(error?.message || error)
+      }
+
+    }
+
+  }
+
   return (
     <div className="login-page">
       <div className="login-card">
-        
+
         {/* Header */}
         <div className="login-header">
           <h2>Welcome Back</h2>
@@ -14,10 +48,18 @@ function Login() {
         {/* Login Form */}
         <form className="login-form">
           <label>
-            Email or Username
+            Email
             <input
               type="text"
-              placeholder="Enter your email or username"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault()
+                  signIn()
+                }
+              }}
             />
           </label>
 
@@ -26,12 +68,28 @@ function Login() {
             <input
               type="password"
               placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault()
+                  signIn()
+                }
+              }}
             />
           </label>
 
-          <button type="submit" className="login-btn">
+          <button type="button" className="login-btn" onClick={signIn}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault()
+                signIn()
+              }
+            }}
+          >
             Sign In
           </button>
+
         </form>
 
       </div>
