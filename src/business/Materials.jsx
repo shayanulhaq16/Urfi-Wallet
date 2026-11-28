@@ -1,5 +1,6 @@
-
+import { Link } from "react-router";
 import "./materials.css";
+
 
 function Materials() {
   return (
@@ -9,13 +10,19 @@ function Materials() {
       <div className="raw-header">
         <h2>Raw Materials</h2>
 
-        <button
-          type="button"
-          className="raw-pdf-btn"
-          title="Download Purchase PDF"
-        >
-          <span>↓</span> PDF
-        </button>
+        <div className="raw-header-actions">
+          <Link to={"/"} className="raw-nav-link">
+            Sale →
+          </Link>
+
+          <button
+            type="button"
+            className="raw-pdf-btn"
+            title="Download Purchase PDF"
+          >
+            <span>↓</span> PDF
+          </button>
+        </div>
       </div>
 
       {/* Purchase Form */}
