@@ -40,6 +40,10 @@ function Materials() {
             Sale →
           </Link>
 
+<Link to="/cashpurchase" className="raw-nav-link">
+    Cash Purchase →
+</Link>
+
           <button
             type="button"
             className="raw-pdf-btn"
@@ -129,50 +133,50 @@ function Materials() {
       </form>
 
       {/* Purchase Table */}
-      <div className="raw-table-wrapper">
+      
+<div className="raw-table-wrapper">
+    <table className="raw-table">
 
-        <table className="raw-table">
-
-          <thead>
+        <thead>
             <tr>
-              <th>Supplier</th>
-              <th>Material</th>
-              <th>Quantity</th>
-              <th>Price</th>
-              <th>Previous</th>
-              <th>Total</th>
-              <th>Paid</th>
-              <th>Remaining</th>
+                <th>Supplier</th>
+                <th>Material</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Previous</th>
+                <th>Total</th>
+                <th>Paid</th>
+                <th>Remaining</th>
             </tr>
-          </thead>
+        </thead>
 
-          <tbody>
+        <tbody>
             <tr>
-              <td>Ali Traders</td>
-              <td>Sugar</td>
-              <td>5 Bags</td>
-              <td>5000</td>
-              <td>1000</td>
-              <td>6000</td>
-              <td>4000</td>
-              <td>2000</td>
+                <td data-label="Supplier">Ali Traders</td>
+                <td data-label="Material">Sugar</td>
+                <td data-label="Quantity">5 Bags</td>
+                <td data-label="Price">5000</td>
+                <td data-label="Previous">1000</td>
+                <td data-label="Total">6000</td>
+                <td data-label="Paid">4000</td>
+                <td data-label="Remaining">2000</td>
             </tr>
 
             <tr>
-              <td>Ahmed Store</td>
-              <td>Flour</td>
-              <td>10 KG</td>
-              <td>2000</td>
-              <td>500</td>
-              <td>2500</td>
-              <td>2500</td>
-              <td>0</td>
+                <td data-label="Supplier">Ahmed Store</td>
+                <td data-label="Material">Flour</td>
+                <td data-label="Quantity">10 KG</td>
+                <td data-label="Price">2000</td>
+                <td data-label="Previous">500</td>
+                <td data-label="Total">2500</td>
+                <td data-label="Paid">2500</td>
+                <td data-label="Remaining">0</td>
             </tr>
-          </tbody>
+        </tbody>
 
-        </table>
+    </table>
+</div>
 
-      </div>
 
     </div>
   );
