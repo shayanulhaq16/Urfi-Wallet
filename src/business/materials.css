@@ -333,3 +333,48 @@
         border-bottom: none;
     }
 }
+
+
+/* ===== MOBILE HEADER BUTTON FIX ===== */
+
+@media (max-width: 650px) {
+
+    .raw-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .raw-header h2{
+        width: 100%;
+        flex: 1 1 100%;
+        font-size: 24px;
+        padding-bottom: 14px;
+    }
+
+    .raw-header-actions {
+        display: flex;
+        width: 100%;
+        align-items: end;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .raw-nav-link,
+    .raw-pdf-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 12px;
+        font-size: 11px;
+        line-height: 1.3;
+        white-space: nowrap;
+        min-height: 36px;
+        box-sizing: border-box;
+        border-radius: 7px;
+    }
+
+}

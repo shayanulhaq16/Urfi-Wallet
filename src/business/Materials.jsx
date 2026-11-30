@@ -40,6 +40,10 @@ function Materials() {
             Sale →
           </Link>
 
+<Link to="/cashpurchase" className="raw-nav-link">
+    Cash Purchase →
+</Link>
+
           <button
             type="button"
             className="raw-pdf-btn"
