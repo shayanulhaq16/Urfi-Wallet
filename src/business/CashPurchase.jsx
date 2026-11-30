@@ -1,9 +1,34 @@
 
 import React from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import "./CashPurchase.css";
+import supabase from "../credentials";
 
 function CashPurchase() {
+
+
+
+
+    const navigate = useNavigate()
+
+  const checkUser = async () => {
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+
+      if (!user) {
+        navigate("/")
+      }
+
+    } catch (error) {
+      console.log(error?.message || error);
+
+    }
+  }
+
+    useEffect(() => {
+      checkUser()
+    }, [])
+
     return (
         <div className="cash-page">
 
