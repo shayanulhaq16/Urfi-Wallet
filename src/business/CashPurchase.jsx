@@ -11,17 +11,21 @@ function CashPurchase() {
             <div className="cash-header">
                 <h2>Cash Purchase</h2>
 
-<Link to="/materials" className="cash-nav-link">
-    ← Raw Materials
-</Link>
+            <div className="cash-header-action">
+
+
+                <Link to="/materials" className="cash-nav-link">
+                    ← Raw Materials
+                </Link>
 
                 <button
                     type="button"
                     className="cash-pdf-btn"
                     title="Download Purchase PDF"
-                >
+                    >
                     <span>↓</span> PDF
                 </button>
+                    </div>
             </div>
 
             {/* PURCHASE FORM */}

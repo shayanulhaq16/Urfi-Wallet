@@ -294,7 +294,11 @@
         flex: 1;
     }
 
-    .cash-table tbody td:last-child {
+    .cash-table tbody tr:last-child td {
+        border-bottom: 1px solid #28382d;
+    }
+
+    .cash-table tbody tr td:last-child {
         border-bottom: none;
     }
 
@@ -320,6 +324,14 @@
         padding-bottom: 14px;
     }
 
+    .cash-header-action{
+        display: flex;
+        width: 100%;
+        align-items: end;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
 
     .cash-nav-link,
     .cash-pdf-btn {

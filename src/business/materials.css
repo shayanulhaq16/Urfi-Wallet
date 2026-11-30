@@ -329,7 +329,11 @@
         flex: 1;
     }
 
-    .raw-table tbody td:last-child {
+    .raw-table tbody tr:last-child td {
+        border-bottom: 1px solid #28382d;
+    }
+
+    .raw-table tbody tr td:last-child {
         border-bottom: none;
     }
 }
