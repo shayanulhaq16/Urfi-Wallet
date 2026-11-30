@@ -12,65 +12,94 @@ function CashPurchase() {
 
     const navigate = useNavigate()
 
-  const checkUser = async () => {
-    try {
-      const { data: { user } } = await supabase.auth.getUser();
+    const checkUser = async () => {
+        try {
+            const { data: { user } } = await supabase.auth.getUser();
 
-      if (!user) {
-        navigate("/")
-      }
+            if (!user) {
+                navigate("/")
+            }
 
-    } catch (error) {
-      console.log(error?.message || error);
+        } catch (error) {
+            console.log(error?.message || error);
 
-    }
-  }
-
-
-  const [products, setProducts] = useState("");
-  const [quantity, setQuantity] = useState("");
-  const [price, setPrice] = useState("")
-
-  const emptyAllInputs = ()=>{
-    setProducts("")
-    setQuantity("")
-    setPrice("")
-  }
-
-  const addData = async ()=>{
-
-    try {
-
-        const obj = {
-                  products: products,
-                  quantity: quantity,
-                  price: price || 0
-              }
-  
-              const { error } = await supabase
-                  .from('cash_materials')
-                  .insert(obj)
-  
-  
-              if (!error) {
-                  emptyAllInputs()
-  
-              } else {
-                  console.log(error.message);
-              }
-
-        
-    } catch (error) {
-        console.log(error?.message || error);
-        
+        }
     }
 
-  }
 
+    const [products, setProducts] = useState("");
+    const [quantity, setQuantity] = useState("");
+    const [price, setPrice] = useState("")
+
+    const emptyAllInputs = () => {
+        setProducts("")
+        setQuantity("")
+        setPrice("")
+    }
+
+    const [flag, setFlag] = useState(false);
+
+    const addData = async () => {
+
+        try {
+
+            const obj = {
+                products: products,
+                quantity: quantity,
+                price: price || 0
+            }
+
+            const { error } = await supabase
+                .from('cash_materials')
+                .insert(obj)
+
+
+            if (!error) {
+                emptyAllInputs()
+                setFlag(!flag)
+
+            } else {
+                console.log(error.message);
+            }
+
+
+        } catch (error) {
+            console.log(error?.message || error);
+
+        }
+
+    }
+
+    const [allCashPurchase, setAllCashPurchase] = useState([]);
+    const gettingCashPurchase = async () => {
+        try {
+
+            const { data, error } = await supabase
+                .from('cash_materials')
+                .select()
+                .order("id", {ascending:false})
+
+            if (error) {
+                console.log(error.message);
+
+            } else {
+                setAllCashPurchase(data)
+            }
+
+        } catch (error) {
+            console.log(error?.message || error);
+
+        }
+    }
 
 
     useEffect(() => {
-      checkUser()
+        gettingCashPurchase();
+    }, [flag])
+
+
+    useEffect(() => {
+        checkUser()
     }, [])
 
     return (
@@ -80,21 +109,21 @@ function CashPurchase() {
             <div className="cash-header">
                 <h2>Cash Purchase</h2>
 
-            <div className="cash-header-action">
+                <div className="cash-header-action">
 
 
-                <Link to="/materials" className="cash-nav-link">
-                    ← Raw Materials
-                </Link>
+                    <Link to="/materials" className="cash-nav-link">
+                        ← Raw Materials
+                    </Link>
 
-                <button
-                    type="button"
-                    className="cash-pdf-btn"
-                    title="Download Purchase PDF"
+                    <button
+                        type="button"
+                        className="cash-pdf-btn"
+                        title="Download Purchase PDF"
                     >
-                    <span>↓</span> PDF
-                </button>
-                    </div>
+                        <span>↓</span> PDF
+                    </button>
+                </div>
             </div>
 
             {/* PURCHASE FORM */}
@@ -106,7 +135,7 @@ function CashPurchase() {
                         type="text"
                         placeholder="e.g. Sugar, Flour, Oil"
                         value={products}
-                        onChange={(e)=>setProducts(e.target.value)}
+                        onChange={(e) => setProducts(e.target.value)}
                     />
                 </label>
 
@@ -116,7 +145,7 @@ function CashPurchase() {
                         type="text"
                         placeholder="e.g. 5 KG, 2 Bags"
                         value={quantity}
-                        onChange={(e)=>setQuantity(e.target.value)}
+                        onChange={(e) => setQuantity(e.target.value)}
                     />
                 </label>
 
@@ -127,7 +156,7 @@ function CashPurchase() {
                         placeholder="0"
                         min="0"
                         value={price}
-                        onChange={(e)=>setPrice(e.target.value)}
+                        onChange={(e) => setPrice(e.target.value)}
                     />
                 </label>
 
@@ -155,17 +184,18 @@ function CashPurchase() {
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td data-label="Product">Sugar</td>
-                            <td data-label="Quantity">5 KG</td>
-                            <td data-label="Price">500</td>
-                        </tr>
 
-                        <tr>
-                            <td data-label="Product">Flour</td>
-                            <td data-label="Quantity">2 Bags</td>
-                            <td data-label="Price">2000</td>
-                        </tr>
+                        {allCashPurchase.map((item) => {
+                            return (
+                                <tr key={item.id}>
+                                    <td data-label="Product">{item.products}</td>
+                                    <td data-label="Quantity">{item.quantity}</td>
+                                    <td data-label="Price">{item.price}</td>
+                                </tr>
+                            )
+                        })}
+
+                    
 
                     </tbody>
 
