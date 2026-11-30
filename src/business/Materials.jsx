@@ -63,7 +63,7 @@ function Materials() {
   
   
               if (!error) {
-                  // emptyAllInputs()
+                  emptyAllInputs()
                   console.log('ok');
   
               } else {

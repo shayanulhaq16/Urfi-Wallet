@@ -1,8 +1,9 @@
 
-import React from "react";
 import { Link, useNavigate } from "react-router";
 import "./CashPurchase.css";
 import supabase from "../credentials";
+
+import { useEffect, useState } from "react";
 
 function CashPurchase() {
 
@@ -24,6 +25,49 @@ function CashPurchase() {
 
     }
   }
+
+
+  const [products, setProducts] = useState("");
+  const [quantity, setQuantity] = useState("");
+  const [price, setPrice] = useState("")
+
+  const emptyAllInputs = ()=>{
+    setProducts("")
+    setQuantity("")
+    setPrice("")
+  }
+
+  const addData = async ()=>{
+
+    try {
+
+        const obj = {
+                  products: products,
+                  quantity: quantity,
+                  price: price || 0
+              }
+  
+              const { error } = await supabase
+                  .from('cash_materials')
+                  .insert(obj)
+  
+  
+              if (!error) {
+                  emptyAllInputs()
+  
+              } else {
+                  console.log(error.message);
+              }
+
+        
+    } catch (error) {
+        console.log(error?.message || error);
+        
+    }
+
+  }
+
+
 
     useEffect(() => {
       checkUser()
@@ -61,6 +105,8 @@ function CashPurchase() {
                     <input
                         type="text"
                         placeholder="e.g. Sugar, Flour, Oil"
+                        value={products}
+                        onChange={(e)=>setProducts(e.target.value)}
                     />
                 </label>
 
@@ -69,6 +115,8 @@ function CashPurchase() {
                     <input
                         type="text"
                         placeholder="e.g. 5 KG, 2 Bags"
+                        value={quantity}
+                        onChange={(e)=>setQuantity(e.target.value)}
                     />
                 </label>
 
@@ -78,12 +126,15 @@ function CashPurchase() {
                         type="number"
                         placeholder="0"
                         min="0"
+                        value={price}
+                        onChange={(e)=>setPrice(e.target.value)}
                     />
                 </label>
 
                 <button
-                    type="submit"
+                    type="button"
                     className="cash-add-btn"
+                    onClick={addData}
                 >
                     Add Purchase
                 </button>
