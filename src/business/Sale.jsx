@@ -38,7 +38,8 @@ function Sale() {
         setPreviousBalance("")
         setReceivedAmount("")
     }
-
+    
+    const [getDataFlag, setGetDataFlag] = useState(false);
     const addData = async () => {
 
 
@@ -75,7 +76,6 @@ function Sale() {
 
 
     const [allSale, setAllSale] = useState([])
-    const [getDataFlag, setGetDataFlag] = useState(false);
 
     const gettingSalesData = async () => {
 
@@ -231,14 +231,7 @@ function Sale() {
                             <th>Remaining</th>
                         </tr>
                     </thead>
-{/* const obj = {
-                customer_name: customerName,
-                product_name: products,
-                quantity: quantity,
-                current_price: currentBalance,
-                previous_balance: previousBalance,
-                received_amount: receivedAmount,
-            } */}
+
                     <tbody>
                         {allSale.map((item) => {
                             return (
@@ -250,7 +243,7 @@ function Sale() {
                                     <td data-label="Previous Balance">{item.previous_balance}</td>
                                     <td data-label="Total">{item.current_price + item.previous_balance}</td>
                                     <td data-label="Received">{item.received_amount}</td>
-                                    <td data-label="Remaining">{(item.current_price + item.previous_balance)-item.received_amount}</td>
+                                    <td data-label="Remaining">{(Number(item.current_price) + Number(item.previous_balance))-Number(item.received_amount)}</td>
                                 </tr>
                             )
                         })}

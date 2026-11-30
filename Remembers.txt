@@ -12,3 +12,10 @@ uptade or delete ka funtion lagana ha
 signup ka bhi page banana ha
 
 after completing it, i will learn electron to  convert it into software.
+
+
+
+
+Learning:
+1)empty string = false
+2)useEffect[flag] ye 2 baar chalay ga eik baar mount pr dosri dafa flag ke badalnay pr
