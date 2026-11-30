@@ -41,6 +41,7 @@ function Materials() {
         setPaidAmount("")
     }
 
+     const [getDataFlag, setGetDataFlag] = useState(false);
 
   const addData = async () => {
   
@@ -64,7 +65,7 @@ function Materials() {
   
               if (!error) {
                   emptyAllInputs()
-                  console.log('ok');
+                  setGetDataFlag(!getDataFlag)
   
               } else {
                   console.log(error.message);
@@ -76,6 +77,36 @@ function Materials() {
   
       }
 
+      const [allMaterials, setAllMaterials] = useState([])
+
+    const gettingMaterialData = async () => {
+
+        try {
+
+            const { data, error } = await supabase
+                .from('materials')
+                .select()
+                .order("id", { ascending: false })
+
+            if (error) {
+                console.log(error.message);
+
+            } else {
+                setAllMaterials(data)
+            }
+
+        } catch (error) {
+            console.log(error?.message || error);
+
+        }
+
+    }
+
+
+    useEffect(() => {
+        gettingMaterialData()
+
+    }, [getDataFlag])
 
   useEffect(() => {
         setTotalBalance(Number(currentBalance) + Number(previousBalance))
@@ -228,27 +259,26 @@ function Materials() {
           </thead>
 
           <tbody>
-            <tr>
-              <td data-label="Supplier">Ali Traders</td>
-              <td data-label="Material">Sugar</td>
-              <td data-label="Quantity">5 Bags</td>
-              <td data-label="Price">5000</td>
-              <td data-label="Previous">1000</td>
-              <td data-label="Total">6000</td>
-              <td data-label="Paid">4000</td>
-              <td data-label="Remaining">2000</td>
-            </tr>
 
-            <tr>
-              <td data-label="Supplier">Ahmed Store</td>
-              <td data-label="Material">Flour</td>
-              <td data-label="Quantity">10 KG</td>
-              <td data-label="Price">2000</td>
-              <td data-label="Previous">500</td>
-              <td data-label="Total">2500</td>
-              <td data-label="Paid">2500</td>
-              <td data-label="Remaining">0</td>
+          {allMaterials.map((item)=>{
+            return(
+
+            <tr key={item.id}>
+              <td data-label="Supplier">{item.supplier}</td>
+              <td data-label="Material">{item.material}</td>
+              <td data-label="Quantity">{item.quantity}</td>
+              <td data-label="Price">{item.current_balance}</td>
+              <td data-label="Previous">{item.previous_balance}</td>
+              <td data-label="Total">{item.current_balance + item.previous_balance}</td>
+              <td data-label="Paid">{item.paid_amount}</td>
+              <td data-label="Remaining">{(Number(item.current_balance || 0) + Number(item.previous_balance || 0)) - Number(item.paidAmount || 0)}
+</td>
             </tr>
+            )
+          })}
+
+
+            
           </tbody>
 
         </table>

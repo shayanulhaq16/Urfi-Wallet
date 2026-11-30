@@ -29,7 +29,7 @@ function Sale() {
     const [totalBalance, setTotalBalance] = useState("");
     const [receivedAmount, setReceivedAmount] = useState("");
     const [remainingBalance, setRemainingBalance] = useState("");
-
+    
     const emptyAllInputs = () => {
         setCutomerName("")
         setProducts("")
@@ -38,7 +38,8 @@ function Sale() {
         setPreviousBalance("")
         setReceivedAmount("")
     }
-
+    
+    const [getDataFlag, setGetDataFlag] = useState(false);
     const addData = async () => {
 
 
@@ -61,6 +62,7 @@ function Sale() {
 
             if (!error) {
                 emptyAllInputs()
+                setGetDataFlag(!getDataFlag)
 
             } else {
                 console.log(error.message);
@@ -73,10 +75,39 @@ function Sale() {
     }
 
 
+    const [allSale, setAllSale] = useState([])
+
+    const gettingSalesData = async () => {
+
+        try {
+
+            const { data, error } = await supabase
+                .from('sales')
+                .select()
+                .order("id", { ascending: false })
+
+            if (error) {
+                console.log(error.message);
+
+            } else {
+                setAllSale(data)
+            }
+
+        } catch (error) {
+            console.log(error?.message || error);
+
+        }
+
+    }
 
     useEffect(() => {
         checkUser()
     }, [])
+
+    useEffect(() => {
+        gettingSalesData()
+
+    }, [getDataFlag])
 
     useEffect(() => {
         setTotalBalance(Number(currentBalance) + Number(previousBalance))
@@ -121,7 +152,7 @@ function Sale() {
                     <input type="text" placeholder="e.g. Tea"
                         value={products}
                         onChange={(e) => setProducts(e.target.value)}
-                    />
+                        />
                 </label>
 
                 <label>
@@ -177,7 +208,7 @@ function Sale() {
                         placeholder="Auto calculated"
                         readOnly
                         value={remainingBalance}
-                    />
+                        />
                 </label>
 
                 <button type="button" className="sale-add-btn" onClick={addData}>
@@ -202,27 +233,22 @@ function Sale() {
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td data-label="Customer">Ahmed</td>
-                            <td data-label="Product">Tea</td>
-                            <td data-label="Quantity">2 dozen</td>
-                            <td data-label="Price">50</td>
-                            <td data-label="Previous Balance">500</td>
-                            <td data-label="Total">550</td>
-                            <td data-label="Received">200</td>
-                            <td data-label="Remaining">350</td>
-                        </tr>
+                        {allSale.map((item) => {
+                            return (
+                                <tr key={item.id}>
+                                    <td data-label="Customer">{item.customer_name}</td>
+                                    <td data-label="Product">{item.product_name}</td>
+                                    <td data-label="Quantity">{item.quantity}</td>
+                                    <td data-label="Price">{item.current_price}</td>
+                                    <td data-label="Previous Balance">{item.previous_balance}</td>
+                                    <td data-label="Total">{item.current_price + item.previous_balance}</td>
+                                    <td data-label="Received">{item.received_amount}</td>
+                                    <td data-label="Remaining">{(Number(item.current_price) + Number(item.previous_balance))-Number(item.received_amount)}</td>
+                                </tr>
+                            )
+                        })}
+                        
 
-                        <tr>
-                            <td data-label="Customer">Ali</td>
-                            <td data-label="Product">Biscuit</td>
-                            <td data-label="Quantity">3 carton</td>
-                            <td data-label="Price">20</td>
-                            <td data-label="Previous Balance">300</td>
-                            <td data-label="Total">320</td>
-                            <td data-label="Received">100</td>
-                            <td data-label="Remaining">220</td>
-                        </tr>
                     </tbody>
                 </table>
             </div>
