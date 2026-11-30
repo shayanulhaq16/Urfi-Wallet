@@ -200,7 +200,8 @@
 
 @media (max-width: 650px) {
   .raw-page {
-    margin: 15px;
+    margin: 0px;
+    border-radius: 0;
     padding: 20px 14px;
   }
 
@@ -235,6 +236,7 @@
     font-size: 12px;
   }
 }
+
 .raw-header-actions {
   display: flex;
   align-items: center;
@@ -260,4 +262,74 @@
   background: #1d3427;
   color: #5ce0a0;
   border-color: #16a36a;
+}
+
+/* ===== MOBILE CARD DESIGN ===== */
+
+@media (max-width: 650px) {
+
+    .raw-table-wrapper {
+        border: none;
+        overflow: visible;
+    }
+
+    .raw-table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        background: transparent;
+    }
+
+    .raw-table thead {
+        display: none;
+    }
+
+    .raw-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .raw-table tbody tr {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 15px;
+        background: #141e18;
+        border: 1px solid #2b4032;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .raw-table tbody tr:hover {
+        background: #1c3024;
+    }
+
+    .raw-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 0;
+        color: #d8e2db;
+        font-size: 13px;
+        white-space: normal;
+        text-align: right;
+        border-bottom: 1px solid #28382d;
+    }
+
+    .raw-table tbody td::before {
+        content: attr(data-label);
+        color: #5ce0a0;
+        font-weight: 700;
+        text-align: left;
+        flex: 1;
+    }
+
+    .raw-table tbody td:last-child {
+        border-bottom: none;
+    }
 }
