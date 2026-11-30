@@ -1,28 +1,91 @@
 import { Link, useNavigate } from "react-router";
 import "./materials.css";
 import supabase from "../credentials";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 
 function Materials() {
 
   const navigate = useNavigate()
 
-  const checkUser = async ()=>{
+  const checkUser = async () => {
     try {
       const { data: { user } } = await supabase.auth.getUser();
 
-      if(!user){
+      if (!user) {
         navigate("/")
       }
 
     } catch (error) {
       console.log(error?.message || error);
-      
+
     }
   }
 
-  useEffect(()=>{
+  const [supplier, setSupplier] = useState("");
+  const [material, serMaterial] = useState("");
+  const [quantity, setQuantity] = useState("");
+  const [currentBalance, setCurrentBalance] = useState("");
+  const [previousBalance, setPreviousBalance] = useState("");
+  const [totalBalance, setTotalBalance] = useState("");
+  const [paidAmount, setPaidAmount] = useState("");
+  const [remainingBalance, setRemainingBalance] = useState("");
+
+
+  const emptyAllInputs = () => {
+        setSupplier("")
+        serMaterial("")
+        setQuantity("")
+        setCurrentBalance("")
+        setPreviousBalance("")
+        setPaidAmount("")
+    }
+
+
+  const addData = async () => {
+  
+  
+  
+          try {
+  
+              const obj = {
+                  supplier: supplier,
+                  material: material,
+                  quantity: quantity,
+                  current_balance: currentBalance,
+                  previous_balance: previousBalance,
+                  paid_amount: paidAmount,
+              }
+  
+              const { error } = await supabase
+                  .from('materials')
+                  .insert(obj)
+  
+  
+              if (!error) {
+                  emptyAllInputs()
+                  console.log('ok');
+  
+              } else {
+                  console.log(error.message);
+              }
+  
+          } catch (error) {
+              console.log(error?.message || error);
+          }
+  
+      }
+
+
+  useEffect(() => {
+        setTotalBalance(Number(currentBalance) + Number(previousBalance))
+    }, [currentBalance, previousBalance])
+
+    useEffect(() => {
+        setRemainingBalance(Number(totalBalance) - Number(paidAmount))
+    }, [totalBalance, paidAmount])
+
+  useEffect(() => {
     checkUser()
   }, [])
 
@@ -40,9 +103,9 @@ function Materials() {
             Sale →
           </Link>
 
-<Link to="/cashpurchase" className="raw-nav-link">
-    Cash Purchase →
-</Link>
+          <Link to="/cashpurchase" className="raw-nav-link">
+            Cash Purchase →
+          </Link>
 
           <button
             type="button"
@@ -62,6 +125,8 @@ function Materials() {
           <input
             type="text"
             placeholder="Supplier name"
+            value={supplier}
+            onChange={(e) => setSupplier(e.target.value)}
           />
         </label>
 
@@ -70,6 +135,8 @@ function Materials() {
           <input
             type="text"
             placeholder="e.g. Sugar, Flour, Oil"
+            value={material}
+            onChange={(e) => serMaterial(e.target.value)}
           />
         </label>
 
@@ -78,6 +145,8 @@ function Materials() {
           <input
             type="text"
             placeholder="e.g. 5 Bags, 10 KG"
+            value={quantity}
+            onChange={(e) => setQuantity(e.target.value)}
           />
         </label>
 
@@ -87,6 +156,8 @@ function Materials() {
             type="number"
             placeholder="0"
             min="0"
+            value={currentBalance}
+            onChange={(e) => setCurrentBalance(e.target.value)}
           />
         </label>
 
@@ -96,6 +167,8 @@ function Materials() {
             type="number"
             placeholder="0"
             min="0"
+            value={previousBalance}
+            onChange={(e) => setPreviousBalance(e.target.value)}
           />
         </label>
 
@@ -105,6 +178,7 @@ function Materials() {
             type="number"
             placeholder="Auto calculated"
             readOnly
+            value={totalBalance}
           />
         </label>
 
@@ -114,6 +188,8 @@ function Materials() {
             type="number"
             placeholder="0"
             min="0"
+            value={paidAmount}
+            onChange={(e) => setPaidAmount(e.target.value)}
           />
         </label>
 
@@ -123,59 +199,60 @@ function Materials() {
             type="number"
             placeholder="Auto calculated"
             readOnly
+            value={remainingBalance}
           />
         </label>
 
-        <button type="submit" className="raw-add-btn">
+        <button type="button" className="raw-add-btn" onClick={addData}>
           Add Purchase
         </button>
 
       </form>
 
       {/* Purchase Table */}
-      
-<div className="raw-table-wrapper">
-    <table className="raw-table">
 
-        <thead>
+      <div className="raw-table-wrapper">
+        <table className="raw-table">
+
+          <thead>
             <tr>
-                <th>Supplier</th>
-                <th>Material</th>
-                <th>Quantity</th>
-                <th>Price</th>
-                <th>Previous</th>
-                <th>Total</th>
-                <th>Paid</th>
-                <th>Remaining</th>
+              <th>Supplier</th>
+              <th>Material</th>
+              <th>Quantity</th>
+              <th>Price</th>
+              <th>Previous</th>
+              <th>Total</th>
+              <th>Paid</th>
+              <th>Remaining</th>
             </tr>
-        </thead>
+          </thead>
 
-        <tbody>
+          <tbody>
             <tr>
-                <td data-label="Supplier">Ali Traders</td>
-                <td data-label="Material">Sugar</td>
-                <td data-label="Quantity">5 Bags</td>
-                <td data-label="Price">5000</td>
-                <td data-label="Previous">1000</td>
-                <td data-label="Total">6000</td>
-                <td data-label="Paid">4000</td>
-                <td data-label="Remaining">2000</td>
+              <td data-label="Supplier">Ali Traders</td>
+              <td data-label="Material">Sugar</td>
+              <td data-label="Quantity">5 Bags</td>
+              <td data-label="Price">5000</td>
+              <td data-label="Previous">1000</td>
+              <td data-label="Total">6000</td>
+              <td data-label="Paid">4000</td>
+              <td data-label="Remaining">2000</td>
             </tr>
 
             <tr>
-                <td data-label="Supplier">Ahmed Store</td>
-                <td data-label="Material">Flour</td>
-                <td data-label="Quantity">10 KG</td>
-                <td data-label="Price">2000</td>
-                <td data-label="Previous">500</td>
-                <td data-label="Total">2500</td>
-                <td data-label="Paid">2500</td>
-                <td data-label="Remaining">0</td>
+              <td data-label="Supplier">Ahmed Store</td>
+              <td data-label="Material">Flour</td>
+              <td data-label="Quantity">10 KG</td>
+              <td data-label="Price">2000</td>
+              <td data-label="Previous">500</td>
+              <td data-label="Total">2500</td>
+              <td data-label="Paid">2500</td>
+              <td data-label="Remaining">0</td>
             </tr>
-        </tbody>
+          </tbody>
 
-    </table>
-</div>
+        </table>
+      </div>
 
 
     </div>

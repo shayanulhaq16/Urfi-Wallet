@@ -346,10 +346,20 @@
         flex: 1;
     }
 
-    .sale-table tbody td:last-child {
+    
+
+  
+
+    .sale-table tbody tr:last-child td {
+        border-bottom: 1px solid #28382d;
+    }
+
+    .sale-table tbody tr td:last-child {
         border-bottom: none;
     }
+
 }
+
 
 @media (max-width: 650px) {
 
