@@ -4,7 +4,7 @@
 
 
 uptade or delete ka funtion lagana ha
-
+eik page bana ha jis me zarori chezein likhi jaye jese washar khatm ho gaye waghera
 
 
 .env ko .gitignore me dalna ha

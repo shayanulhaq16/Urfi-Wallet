@@ -3,7 +3,7 @@ import Sale from './business/Sale'
 import Materials from "./business/Materials"; 
 import Login from "./pages/Login"
 import CashPurchase from "./business/CashPurchase";
-
+import HomeExpense from "./home/HomeExpense";
 
 function App() {
 
@@ -14,6 +14,7 @@ function App() {
         <Route path="/sale" element={<Sale />} />
         <Route path="/materials" element={<Materials />} />
         <Route path="/cashpurchase" element={<CashPurchase />} />
+        <Route path="/home" element={<HomeExpense />} />
       </Routes>
     </BrowserRouter>
   )

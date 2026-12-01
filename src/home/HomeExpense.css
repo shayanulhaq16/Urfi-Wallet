@@ -1,0 +1,273 @@
+
+/* ===== HOME EXPENSES PAGE ===== */
+
+.raw-page {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 32px;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: #f5f5f5;
+  background: #101713;
+  border: 1px solid #26392e;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(0,0,0,0.35);
+  min-height: 500px;
+}
+
+/* HEADER */
+
+.raw-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.raw-header h2 {
+  flex: 1;
+  font-size: 30px;
+  font-weight: 750;
+  color: #fff;
+  margin: 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #293b30;
+  position: relative;
+}
+
+.raw-header h2::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 225px;
+  height: 3px;
+  background: #16a36a;
+  border-radius: 10px;
+}
+
+/* PDF BUTTON */
+
+.raw-pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: #1d3427;
+  color: #5ce0a0;
+  border: 1px solid #365541;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.raw-pdf-btn:hover {
+  background: #15945e;
+  color: white;
+}
+
+/* FORM */
+
+.raw-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-end;
+  margin-bottom: 35px;
+  padding: 25px;
+  background: linear-gradient(145deg, #18251d, #121a15);
+  border: 1px solid #2c4435;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.raw-form label {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  gap: 10px;
+  color: #c5d3c9;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.raw-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  background: #0d1510;
+  border: 1px solid #354b3c;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.raw-form input::placeholder {
+  color: #78877c;
+}
+
+.raw-form input:focus {
+  border-color: #16a36a;
+  box-shadow: 0 0 0 3px rgba(22,163,106,0.15);
+}
+
+/* ADD BUTTON */
+
+.raw-add-btn {
+  padding: 13px 25px;
+  min-height: 44px;
+  background: linear-gradient(135deg, #15945e, #087443);
+  color: white;
+  border: 1px solid #20b879;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.raw-add-btn:hover {
+  background: linear-gradient(135deg, #20b879, #0b9658);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(22,163,106,0.3);
+}
+
+/* TABLE */
+
+.raw-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #2b4032;
+  border-radius: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.raw-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #141e18;
+}
+
+.raw-table th {
+  padding: 16px 14px;
+  background: #1d3427;
+  color: #5ce0a0;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 1px solid #365541;
+}
+
+.raw-table td {
+  padding: 16px 14px;
+  color: #d8e2db;
+  font-size: 13px;
+  white-space: nowrap;
+  border-bottom: 1px solid #28382d;
+}
+
+.raw-table tbody tr:hover {
+  background: #1c3024;
+}
+
+.raw-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+
+  .raw-page {
+    margin: 0;
+    border-radius: 0;
+    padding: 20px 14px;
+  }
+
+  
+  .raw-header h2 {
+    font-size: 24px;
+  }
+
+  .raw-header h2::after{
+    width: 178px;
+  }
+
+  .raw-form {
+    padding: 18px;
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  .raw-form label {
+    flex: 1 1 100%;
+  }
+
+  .raw-add-btn {
+    width: 100%;
+  }
+
+  .raw-table-wrapper {
+    border: none;
+    overflow: visible;
+  }
+
+  .raw-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+  }
+
+  .raw-table thead {
+    display: none;
+  }
+
+  .raw-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+  }
+
+
+
+  
+  .raw-table tbody td::before {
+    content: attr(data-label);
+    color: #5ce0a0;
+    font-weight: 700;
+  }
+
+
+
+  .raw-table tbody tr {
+    display: block;
+    padding: 10px 15px;
+    background: #141e18;
+    border: 1px solid #2b4032;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+
+  .raw-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 0;
+    border-bottom: 1px solid #365541 !important;
+  }
+
+  .raw-table tbody tr td:last-child {
+    border-bottom: none !important;
+  }
+
+}
