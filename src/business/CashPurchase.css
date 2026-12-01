@@ -257,6 +257,7 @@
 
     .cash-page .cash-header h2 {
         flex: 1;
+        font-size: 24px;
     }
 
     .cash-page .emoji-link {

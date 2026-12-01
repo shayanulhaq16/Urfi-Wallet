@@ -29,7 +29,7 @@ function Sale() {
     const [totalBalance, setTotalBalance] = useState("");
     const [receivedAmount, setReceivedAmount] = useState("");
     const [remainingBalance, setRemainingBalance] = useState("");
-    
+
     const emptyAllInputs = () => {
         setCutomerName("")
         setProducts("")
@@ -38,7 +38,7 @@ function Sale() {
         setPreviousBalance("")
         setReceivedAmount("")
     }
-    
+
     const [getDataFlag, setGetDataFlag] = useState(false);
     const addData = async () => {
 
@@ -123,6 +123,10 @@ function Sale() {
             <div className="sale-header">
                 <h2>Sale</h2>
 
+                <Link to={"../homeexpense"} className="emoji-link">
+                    <span className="sale-header-img">🏠</span>
+                </Link>
+
                 <div className="sale-header-actions">
                     <Link to={"/materials"} className="sale-nav-link">
                         Raw Materials →
@@ -152,7 +156,7 @@ function Sale() {
                     <input type="text" placeholder="e.g. Tea"
                         value={products}
                         onChange={(e) => setProducts(e.target.value)}
-                        />
+                    />
                 </label>
 
                 <label>
@@ -208,7 +212,7 @@ function Sale() {
                         placeholder="Auto calculated"
                         readOnly
                         value={remainingBalance}
-                        />
+                    />
                 </label>
 
                 <button type="button" className="sale-add-btn" onClick={addData}>
@@ -243,11 +247,11 @@ function Sale() {
                                     <td data-label="Previous Balance">{item.previous_balance}</td>
                                     <td data-label="Total">{item.current_price + item.previous_balance}</td>
                                     <td data-label="Received">{item.received_amount}</td>
-                                    <td data-label="Remaining">{(Number(item.current_price) + Number(item.previous_balance))-Number(item.received_amount)}</td>
+                                    <td data-label="Remaining">{(Number(item.current_price) + Number(item.previous_balance)) - Number(item.received_amount)}</td>
                                 </tr>
                             )
                         })}
-                        
+
 
                     </tbody>
                 </table>

@@ -54,6 +54,20 @@
   gap: 10px;
 }
 
+.emoji-link {
+    text-decoration: none !important;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.sale-header-img {
+    font-size: 28px;
+    line-height: 1;
+}
+
+
 /* ===== NAVIGATION BUTTON ===== */
 
 .sale-nav-link {
@@ -256,15 +270,17 @@
 
   .sale-nav-link {
     padding: 7px 9px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .sale-pdf-btn {
     padding: 6px 9px;
-    font-size: 11px;
+    font-size: 12px;
+    margin-top: 5px;
   }
-
+  
   .sale-form {
+    margin-top: 5px;
     padding: 18px;
     gap: 16px;
   }
@@ -402,4 +418,35 @@
     }
 
 
+}
+
+
+
+@media (max-width: 650px) {
+
+    .sale-page .sale-header {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sale-page .sale-header h2 {
+        order: 1;
+        flex: 1 1 calc(100% - 45px);
+        width: auto;
+        min-width: 0;
+    }
+
+    .sale-page .sale-header > .emoji-link {
+        order: 2;
+    }
+
+    .sale-page .sale-header-actions {
+        order: 3;
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+    }
 }
