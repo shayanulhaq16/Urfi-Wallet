@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router";
 import "./materials.css";
 import supabase from "../credentials";
 import { useEffect, useState } from "react";
+import HomeExpense from "../home/HomeExpense";
 
 
 function Materials() {
@@ -33,88 +34,88 @@ function Materials() {
 
 
   const emptyAllInputs = () => {
-        setSupplier("")
-        serMaterial("")
-        setQuantity("")
-        setCurrentBalance("")
-        setPreviousBalance("")
-        setPaidAmount("")
-    }
+    setSupplier("")
+    serMaterial("")
+    setQuantity("")
+    setCurrentBalance("")
+    setPreviousBalance("")
+    setPaidAmount("")
+  }
 
-     const [getDataFlag, setGetDataFlag] = useState(false);
+  const [getDataFlag, setGetDataFlag] = useState(false);
 
   const addData = async () => {
-  
-  
-  
-          try {
-  
-              const obj = {
-                  supplier: supplier,
-                  material: material,
-                  quantity: quantity,
-                  current_balance: currentBalance,
-                  previous_balance: previousBalance,
-                  paid_amount: paidAmount,
-              }
-  
-              const { error } = await supabase
-                  .from('materials')
-                  .insert(obj)
-  
-  
-              if (!error) {
-                  emptyAllInputs()
-                  setGetDataFlag(!getDataFlag)
-  
-              } else {
-                  console.log(error.message);
-              }
-  
-          } catch (error) {
-              console.log(error?.message || error);
-          }
-  
+
+
+
+    try {
+
+      const obj = {
+        supplier: supplier,
+        material: material,
+        quantity: quantity,
+        current_balance: currentBalance,
+        previous_balance: previousBalance,
+        paid_amount: paidAmount,
       }
 
-      const [allMaterials, setAllMaterials] = useState([])
+      const { error } = await supabase
+        .from('materials')
+        .insert(obj)
 
-    const gettingMaterialData = async () => {
 
-        try {
+      if (!error) {
+        emptyAllInputs()
+        setGetDataFlag(!getDataFlag)
 
-            const { data, error } = await supabase
-                .from('materials')
-                .select()
-                .order("id", { ascending: false })
+      } else {
+        console.log(error.message);
+      }
 
-            if (error) {
-                console.log(error.message);
+    } catch (error) {
+      console.log(error?.message || error);
+    }
 
-            } else {
-                setAllMaterials(data)
-            }
+  }
 
-        } catch (error) {
-            console.log(error?.message || error);
+  const [allMaterials, setAllMaterials] = useState([])
 
-        }
+  const gettingMaterialData = async () => {
+
+    try {
+
+      const { data, error } = await supabase
+        .from('materials')
+        .select()
+        .order("id", { ascending: false })
+
+      if (error) {
+        console.log(error.message);
+
+      } else {
+        setAllMaterials(data)
+      }
+
+    } catch (error) {
+      console.log(error?.message || error);
 
     }
 
+  }
 
-    useEffect(() => {
-        gettingMaterialData()
-
-    }, [getDataFlag])
 
   useEffect(() => {
-        setTotalBalance(Number(currentBalance) + Number(previousBalance))
-    }, [currentBalance, previousBalance])
+    gettingMaterialData()
 
-    useEffect(() => {
-        setRemainingBalance(Number(totalBalance) - Number(paidAmount))
-    }, [totalBalance, paidAmount])
+  }, [getDataFlag])
+
+  useEffect(() => {
+    setTotalBalance(Number(currentBalance) + Number(previousBalance))
+  }, [currentBalance, previousBalance])
+
+  useEffect(() => {
+    setRemainingBalance(Number(totalBalance) - Number(paidAmount))
+  }, [totalBalance, paidAmount])
 
   useEffect(() => {
     checkUser()
@@ -128,6 +129,10 @@ function Materials() {
       {/* Header */}
       <div className="raw-header">
         <h2>Raw Materials</h2>
+
+        <Link to={"../homeexpense"} className="emoji-link">
+          <span className="raw-header-img">🏠</span>
+        </Link>
 
         <div className="raw-header-actions">
           <Link to={"/sale"} className="raw-nav-link">
@@ -260,25 +265,25 @@ function Materials() {
 
           <tbody>
 
-          {allMaterials.map((item)=>{
-            return(
+            {allMaterials.map((item) => {
+              return (
 
-            <tr key={item.id}>
-              <td data-label="Supplier">{item.supplier}</td>
-              <td data-label="Material">{item.material}</td>
-              <td data-label="Quantity">{item.quantity}</td>
-              <td data-label="Price">{item.current_balance}</td>
-              <td data-label="Previous">{item.previous_balance}</td>
-              <td data-label="Total">{item.current_balance + item.previous_balance}</td>
-              <td data-label="Paid">{item.paid_amount}</td>
-              <td data-label="Remaining">{(Number(item.current_balance || 0) + Number(item.previous_balance || 0)) - Number(item.paidAmount || 0)}
-</td>
-            </tr>
-            )
-          })}
+                <tr key={item.id}>
+                  <td data-label="Supplier">{item.supplier}</td>
+                  <td data-label="Material">{item.material}</td>
+                  <td data-label="Quantity">{item.quantity}</td>
+                  <td data-label="Price">{item.current_balance}</td>
+                  <td data-label="Previous">{item.previous_balance}</td>
+                  <td data-label="Total">{item.current_balance + item.previous_balance}</td>
+                  <td data-label="Paid">{item.paid_amount}</td>
+                  <td data-label="Remaining">{(Number(item.current_balance || 0) + Number(item.previous_balance || 0)) - Number(item.paidAmount || 0)}
+                  </td>
+                </tr>
+              )
+            })}
 
 
-            
+
           </tbody>
 
         </table>

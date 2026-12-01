@@ -14,7 +14,7 @@ function App() {
         <Route path="/sale" element={<Sale />} />
         <Route path="/materials" element={<Materials />} />
         <Route path="/cashpurchase" element={<CashPurchase />} />
-        <Route path="/home" element={<HomeExpense />} />
+        <Route path="/homeexpense" element={<HomeExpense />} />
       </Routes>
     </BrowserRouter>
   )

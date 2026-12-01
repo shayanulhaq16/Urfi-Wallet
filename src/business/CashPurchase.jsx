@@ -77,7 +77,7 @@ function CashPurchase() {
             const { data, error } = await supabase
                 .from('cash_materials')
                 .select()
-                .order("id", {ascending:false})
+                .order("id", { ascending: false })
 
             if (error) {
                 console.log(error.message);
@@ -103,107 +103,101 @@ function CashPurchase() {
     }, [])
 
     return (
-        <div className="cash-page">
+    
+<div className="cash-page">
 
-            {/* HEADER */}
-            <div className="cash-header">
-                <h2>Cash Purchase</h2>
+    {/* HEADER */}
+    <div className="cash-header">
+        <h2>Cash Purchase</h2>
 
-                <div className="cash-header-action">
+        <Link to="../homeexpense" className="emoji-link">
+            <span className="cash-header-img">🏠</span>
+        </Link>
 
+        <div className="cash-header-action">
+            <Link to="/materials" className="cash-nav-link">
+                ← Raw Materials
+            </Link>
 
-                    <Link to="/materials" className="cash-nav-link">
-                        ← Raw Materials
-                    </Link>
-
-                    <button
-                        type="button"
-                        className="cash-pdf-btn"
-                        title="Download Purchase PDF"
-                    >
-                        <span>↓</span> PDF
-                    </button>
-                </div>
-            </div>
-
-            {/* PURCHASE FORM */}
-            <form className="cash-form">
-
-                <label>
-                    Product Name
-                    <input
-                        type="text"
-                        placeholder="e.g. Sugar, Flour, Oil"
-                        value={products}
-                        onChange={(e) => setProducts(e.target.value)}
-                    />
-                </label>
-
-                <label>
-                    Quantity
-                    <input
-                        type="text"
-                        placeholder="e.g. 5 KG, 2 Bags"
-                        value={quantity}
-                        onChange={(e) => setQuantity(e.target.value)}
-                    />
-                </label>
-
-                <label>
-                    Price
-                    <input
-                        type="number"
-                        placeholder="0"
-                        min="0"
-                        value={price}
-                        onChange={(e) => setPrice(e.target.value)}
-                    />
-                </label>
-
-                <button
-                    type="button"
-                    className="cash-add-btn"
-                    onClick={addData}
-                >
-                    Add Purchase
-                </button>
-
-            </form>
-
-            {/* PURCHASE TABLE */}
-            <div className="cash-table-wrapper">
-
-                <table className="cash-table">
-
-                    <thead>
-                        <tr>
-                            <th>Product</th>
-                            <th>Quantity</th>
-                            <th>Price</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        {allCashPurchase.map((item) => {
-                            return (
-                                <tr key={item.id}>
-                                    <td data-label="Product">{item.products}</td>
-                                    <td data-label="Quantity">{item.quantity}</td>
-                                    <td data-label="Price">{item.price}</td>
-                                </tr>
-                            )
-                        })}
-
-                    
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
+            <button
+                type="button"
+                className="cash-pdf-btn"
+                title="Download Purchase PDF"
+            >
+                <span>↓</span> PDF
+            </button>
         </div>
+    </div>
+
+    {/* PURCHASE FORM */}
+    <form className="cash-form">
+
+        <label>
+            Product Name
+            <input
+                type="text"
+                placeholder="e.g. Sugar, Flour, Oil"
+                value={products}
+                onChange={(e) => setProducts(e.target.value)}
+            />
+        </label>
+
+        <label>
+            Quantity
+            <input
+                type="text"
+                placeholder="e.g. 5 KG, 2 Bags"
+                value={quantity}
+                onChange={(e) => setQuantity(e.target.value)}
+            />
+        </label>
+
+        <label>
+            Price
+            <input
+                type="number"
+                placeholder="0"
+                min="0"
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
+            />
+        </label>
+
+        <button
+            type="button"
+            className="cash-add-btn"
+            onClick={addData}
+        >
+            Add Purchase
+        </button>
+
+    </form>
+
+    {/* PURCHASE TABLE */}
+    <div className="cash-table-wrapper">
+        <table className="cash-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {allCashPurchase.map((item) => (
+                    <tr key={item.id}>
+                        <td data-label="Product">{item.products}</td>
+                        <td data-label="Quantity">{item.quantity}</td>
+                        <td data-label="Price">{item.price}</td>
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
     );
 }
 

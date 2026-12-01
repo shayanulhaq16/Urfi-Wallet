@@ -196,6 +196,16 @@
   border-bottom: none;
 }
 
+.emoji-link {
+  text-decoration: none !important;
+}
+
+.raw-header-img {
+  font-size: 28px;
+  line-height: 1;
+}
+
+
 /* ===== RESPONSIVE ===== */
 
 @media (max-width: 650px) {

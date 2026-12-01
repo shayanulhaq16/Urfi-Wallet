@@ -1,3 +1,4 @@
+
 /* ===== CASH PURCHASE PAGE ===== */
 
 .cash-page {
@@ -25,6 +26,7 @@
 
 .cash-header h2 {
     flex: 1;
+    min-width: 0;
     font-size: 30px;
     font-weight: 750;
     color: #fff;
@@ -45,6 +47,57 @@
     border-radius: 10px;
 }
 
+/* ===== HOME EMOJI ===== */
+
+.emoji-link {
+    text-decoration: none !important;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 28px;
+}
+
+.raw-header-img {
+    font-size: 28px;
+    line-height: 1;
+}
+
+/* ===== HEADER ACTIONS ===== */
+
+.cash-header-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* ===== NAV BUTTON ===== */
+
+.raw-nav-link,
+.cash-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: #14221a;
+    color: #c5d3c9;
+    border: 1px solid #354b3c;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.raw-nav-link:hover,
+.cash-nav-link:hover {
+    background: #1d3427;
+    color: #5ce0a0;
+    border-color: #16a36a;
+}
+
 /* ===== PDF BUTTON ===== */
 
 .cash-pdf-btn {
@@ -60,7 +113,6 @@
     font-weight: 600;
     cursor: pointer;
     transition: 0.2s ease;
-    margin-left: 9px;
 }
 
 .cash-pdf-btn:hover {
@@ -187,47 +239,54 @@
     border-bottom: none;
 }
 
-/* ===== CASH PURCHASE NAV BUTTON ===== */
-
-.raw-nav-link,
-.cash-nav-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 14px;
-    background: #14221a;
-    color: #c5d3c9;
-    border: 1px solid #354b3c;
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: 0.2s ease;
-}
-
-.raw-nav-link:hover,
-.cash-nav-link:hover {
-    background: #1d3427;
-    color: #5ce0a0;
-    border-color: #16a36a;
-}
 /* ===== MOBILE RESPONSIVE ===== */
 
 @media (max-width: 650px) {
 
     .cash-page {
-        margin: 0px;
+        margin: 0;
         border-radius: 0;
         padding: 20px 14px;
     }
 
-    .cash-header h2 {
-        font-size: 24px;
+    /* HEADER: ALL THREE ITEMS IN ONE ROW */
+
+     .cash-page .cash-header {
+        flex-wrap: wrap;
     }
 
-    .cash-header h2::after {
-        width: 160px;
+    .cash-page .cash-header h2 {
+        flex: 1;
     }
+
+    .cash-page .emoji-link {
+        order: 2;
+    }
+
+
+    .cash-page .cash-header-action {
+        order: 3;
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+
+    .cash-nav-link,
+    .cash-pdf-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 7px;
+        font-size: 12px;
+        line-height: 1.3;
+        white-space: nowrap;
+        min-height: 34px;
+        box-sizing: border-box;
+        border-radius: 7px;
+        margin: 0;
+    }
+
+    /* FORM */
 
     .cash-form {
         padding: 18px;
@@ -241,6 +300,8 @@
     .cash-add-btn {
         width: 100%;
     }
+
+    /* TABLE */
 
     .cash-table-wrapper {
         border: none;
@@ -302,54 +363,4 @@
     .cash-table tbody tr td:last-child {
         border-bottom: none;
     }
-
-}
-
-
-/* ===== MOBILE HEADER BUTTON FIX ===== */
-
-@media (max-width: 650px) {
-
-    .cash-header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-    }
-
-    .cash-header h2 {
-        width: 100%;
-        flex: 1 1 100%;
-        font-size: 24px;
-        padding-bottom: 14px;
-    }
-
-    .cash-header-action{
-        display: flex;
-        width: 100%;
-        align-items: end;
-        justify-content: flex-end;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .cash-nav-link,
-    .cash-pdf-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 9px 12px;
-        font-size: 11px;
-        line-height: 1.3;
-        white-space: nowrap;
-        min-height: 36px;
-        box-sizing: border-box;
-        border-radius: 7px;
-    }
-
-    .cash-header {
-        align-items: center;
-    }
-
 }
