@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import { Link } from "react-router";
 import "./HomeExpense.css";
 
 const HomeExpense = () => {
@@ -13,6 +14,10 @@ const HomeExpense = () => {
 
   <div className="raw-header">
     <h2>Home Expenses</h2>
+
+    <Link to="../sale" className="emoji-link">
+            <span className="home-header-img">🏭</span>
+        </Link>
 
     <div className="raw-header-actions">
       <button type="button" className="raw-pdf-btn">
