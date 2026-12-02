@@ -39,6 +39,8 @@ function CashPurchase() {
 
     const [flag, setFlag] = useState(false);
 
+    const [editId, setEditId] = useState("");
+
     const addData = async () => {
 
         try {
@@ -49,17 +51,33 @@ function CashPurchase() {
                 price: price || 0
             }
 
-            const { error } = await supabase
-                .from('cash_materials')
-                .insert(obj)
+            if (!editId) {
 
+                const { error } = await supabase
+                    .from('cash_materials')
+                    .insert(obj)
 
-            if (!error) {
-                emptyAllInputs()
-                setFlag(!flag)
+                if (!error) {
+                    emptyAllInputs()
+                    setFlag(!flag)
 
+                } else {
+                    console.log(error.message);
+                }
             } else {
-                console.log(error.message);
+                const { error } = await supabase
+                    .from('cash_materials')
+                    .update(obj)
+                    .eq('id', editId)
+
+                if (!error) {
+                    emptyAllInputs()
+                    setFlag(!flag)
+                    setEditId("")
+
+                } else {
+                    console.log(error.message);
+                }
             }
 
 
@@ -93,32 +111,61 @@ function CashPurchase() {
     }
 
     const handleDelete = async (id) => {
-    
-            if (!confirm("Do you want to delete it?")) {
-                return false;
-            }
-    
-            try {
-    
-                const { error } = await supabase
-                    .from('cash_materials')
-                    .delete()
-                    .eq('id', id)
-    
-                if (error) {
-                    console.log(error.message);
-    
-                }
-                else {
-                    setFlag(!flag);
-                }
-    
-            } catch (error) {
-                console.log(error?.message || error);
-    
-            }
-    
+
+        if (!confirm("Do you want to delete it?")) {
+            return false;
         }
+
+        try {
+
+            const { error } = await supabase
+                .from('cash_materials')
+                .delete()
+                .eq('id', id)
+
+            if (error) {
+                console.log(error.message);
+
+            }
+            else {
+                setFlag(!flag);
+            }
+
+        } catch (error) {
+            console.log(error?.message || error);
+
+        }
+
+    }
+
+
+    const handleEdit = async (id) => {
+        setEditId(id)
+        try {
+
+            const { data, error } = await supabase
+                .from('cash_materials')
+                .select()
+                .eq("id", id)
+
+            if (error) {
+                console.log(error.message);
+
+            } else {
+                setProducts(data[0].products)
+                setQuantity(data[0].quantity)
+                setPrice(data[0].price)
+
+            }
+
+
+
+        } catch (error) {
+            console.log(error?.message || error);
+
+        }
+
+    }
 
 
     useEffect(() => {
@@ -196,7 +243,11 @@ function CashPurchase() {
                     className="cash-add-btn"
                     onClick={addData}
                 >
-                    Add Purchase
+                    {editId
+                        ?
+                        "Update Purchase"
+                        :
+                        "Add Purchase"}
                 </button>
 
             </form>
