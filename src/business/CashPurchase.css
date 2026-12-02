@@ -434,3 +434,109 @@
   color: #ffffff;
   border-color: #e05262;
 }
+
+/* ===== CASH HEADER ===== */
+
+.cash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.cash-header-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cash-header h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: 30px;
+  font-weight: 750;
+  color: #fff;
+  margin: 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #293b30;
+  position: relative;
+}
+
+.cash-header h2::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 200px;
+  height: 3px;
+  background: #16a36a;
+  border-radius: 10px;
+}
+
+.cash-header-emojis {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cash-header-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* ===== MOBILE CASH HEADER ===== */
+
+@media (max-width: 650px) {
+  .cash-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .cash-header-top {
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .cash-header h2 {
+    font-size: 24px;
+    padding-bottom: 14px;
+  }
+
+  .cash-header h2::after {
+    width: 45px;
+  }
+
+  .cash-header-emojis {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .cash-header-action {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .cash-nav-link,
+  .cash-pdf-btn {
+    padding: 9px 12px;
+    font-size: 11px;
+    line-height: 1.3;
+    white-space: nowrap;
+    min-height: 36px;
+    margin-top: 0;
+    box-sizing: border-box;
+    border-radius: 7px;
+  }
+}
