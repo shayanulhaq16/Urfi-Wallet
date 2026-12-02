@@ -32,6 +32,7 @@ function Materials() {
   const [paidAmount, setPaidAmount] = useState("");
   const [remainingBalance, setRemainingBalance] = useState("");
 
+  const [editId, setEditId] = useState("")
 
   const emptyAllInputs = () => {
     setSupplier("")
@@ -59,18 +60,34 @@ function Materials() {
         paid_amount: paidAmount,
       }
 
-      const { error } = await supabase
-        .from('materials')
-        .insert(obj)
+      if (!editId) {
 
+                const { error } = await supabase
+                    .from('materials')
+                    .insert(obj)
 
-      if (!error) {
-        emptyAllInputs()
-        setGetDataFlag(!getDataFlag)
+                if (!error) {
+                    emptyAllInputs()
+                    setGetDataFlag(!getDataFlag)
 
-      } else {
-        console.log(error.message);
-      }
+                } else {
+                    console.log(error.message);
+                }
+            } else {
+                const { error } = await supabase
+                    .from('materials')
+                    .update(obj)
+                    .eq('id', editId)
+
+                if (!error) {
+                    emptyAllInputs()
+                    setGetDataFlag(!getDataFlag)
+                    setEditId("")
+
+                } else {
+                    console.log(error.message);
+                }
+            }
 
     } catch (error) {
       console.log(error?.message || error);
@@ -130,6 +147,38 @@ function Materials() {
           }
   
       }
+
+      const handleEdit = async (id) => {
+        setEditId(id)
+        try {
+
+            const { data, error } = await supabase
+                .from('materials')
+                .select()
+                .eq("id", id)
+
+            if (error) {
+                console.log(error.message);
+
+            } else {
+              console.log(data);
+              
+                setSupplier(data[0].supplier)
+                serMaterial(data[0].material)
+                setQuantity(data[0].quantity)
+                setCurrentBalance(data[0].current_balance)
+                setPreviousBalance(data[0].previous_balance)
+                setPaidAmount(data[0].paid_amount)
+            }
+
+
+
+        } catch (error) {
+            console.log(error?.message || error);
+
+        }
+
+    }
 
   useEffect(() => {
     gettingMaterialData()
@@ -267,7 +316,11 @@ function Materials() {
         </label>
 
         <button type="button" className="raw-add-btn" onClick={addData}>
-          Add Purchase
+          {editId
+                        ?
+                        "Update Purchase"
+                        :
+                        "Add Purchase"}
         </button>
 
       </form>
@@ -302,14 +355,14 @@ function Materials() {
                   <td data-label="Total">{item.current_balance + item.previous_balance}</td>
                   <td data-label="Paid">{item.paid_amount}</td>
                   <td data-label="Remaining">
-                    {(Number(item.current_balance || 0) + Number(item.previous_balance || 0)) - Number(item.paidAmount || 0)}
+                    {(Number(item.current_balance || 0) + Number(item.previous_balance || 0)) - Number(item.paid_amount || 0)}
                   </td>
                   <td data-label="Actions">
                     <div className="raw-action-btns">
                       <button
                         type="button"
                         className="raw-edit-btn"
-                        onClick={() => handleEdit(item)}
+                        onClick={() => handleEdit(item.id)}
                       >
                         Edit
                       </button>
