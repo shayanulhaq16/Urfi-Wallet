@@ -15,6 +15,8 @@ const HomeExpense = () => {
 
   const [flag, setFlag] = useState(false)
 
+  const [editId, setEditId] = useState("")
+
   const emptyValues = () => {
     setProducts("");
     setQuantity("")
@@ -54,17 +56,35 @@ const HomeExpense = () => {
         price: price
       }
 
-      const { error } = await supabase
-        .from('home_expenses')
-        .insert(obj)
+      if (!editId) {
 
-      if (error) {
-        console.log(error.message);
+        const { error } = await supabase
+          .from('home_expenses')
+          .insert(obj)
 
+        if (!error) {
+          emptyValues()
+          setFlag(!flag)
+
+        } else {
+          console.log(error.message);
+        }
       } else {
-        emptyValues()
-        gettingData()
+        const { error } = await supabase
+          .from('home_expenses')
+          .update(obj)
+          .eq('id', editId)
+
+        if (!error) {
+          emptyValues()
+          setFlag(!flag)
+          setEditId("")
+
+        } else {
+          console.log(error.message);
+        }
       }
+
     } catch (error) {
       console.log(error?.message || error);
     }
@@ -72,31 +92,60 @@ const HomeExpense = () => {
 
   const handleDelete = async (id) => {
 
-        if (!confirm("Do you want to delete it?")) {
-            return false;
-        }
+    if (!confirm("Do you want to delete it?")) {
+      return false;
+    }
 
-        try {
+    try {
 
-            const { error } = await supabase
-                .from('home_expenses')
-                .delete()
-                .eq('id', id)
+      const { error } = await supabase
+        .from('home_expenses')
+        .delete()
+        .eq('id', id)
 
-            if (error) {
-                console.log(error.message);
+      if (error) {
+        console.log(error.message);
 
-            }
-            else {
-                setFlag(!flag)
-            }
+      }
+      else {
+        setFlag(!flag)
+      }
 
-        } catch (error) {
-            console.log(error?.message || error);
-
-        }
+    } catch (error) {
+      console.log(error?.message || error);
 
     }
+
+  }
+
+  const handleEdit = async (id) => {
+    setEditId(id)
+    try {
+
+      const { data, error } = await supabase
+        .from('home_expenses')
+        .select()
+        .eq("id", id)
+
+      if (error) {
+        console.log(error.message);
+
+      } else {
+        setProducts(data[0].products)
+        setQuantity(data[0].quantity)
+        setPrice(data[0].price)
+
+      }
+
+
+
+    } catch (error) {
+      console.log(error?.message || error);
+
+    }
+
+  }
+
 
   useEffect(() => {
     gettingData()
@@ -159,7 +208,11 @@ const HomeExpense = () => {
         </label>
 
         <button type="button" className="raw-add-btn" onClick={addData}>
-          Add Expense
+          {editId
+            ?
+            "Update Expense"
+            :
+            "Add Expense"}
         </button>
 
       </form>
@@ -167,47 +220,47 @@ const HomeExpense = () => {
       {/* EXPENSE TABLE */}
 
       <div className="raw-table-wrapper">
-  <table className="raw-table">
-    <thead>
-      <tr>
-        <th>Products</th>
-        <th>Quantity</th>
-        <th>Price</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
+        <table className="raw-table">
+          <thead>
+            <tr>
+              <th>Products</th>
+              <th>Quantity</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
 
-    <tbody>
-      {allExpense.map((item) => {
-        return (
-          <tr key={item.id}>
-            <td data-label="Products">{item.products}</td>
-            <td data-label="Quantity">{item.quantity}</td>
-            <td data-label="Price">{item.price}</td>
-            <td data-label="Actions">
-              <div className="raw-action-btns">
-                <button
-                  type="button"
-                  className="raw-edit-btn"
-                  onClick={() => handleEdit(item.id)}
-                >
-                  Edit
-                </button>
-                <button
-                  type="button"
-                  className="raw-delete-btn"
-                  onClick={() => handleDelete(item.id)}
-                >
-                  Delete
-                </button>
-              </div>
-            </td>
-          </tr>
-        );
-      })}
-    </tbody>
-  </table>
-</div>
+          <tbody>
+            {allExpense.map((item) => {
+              return (
+                <tr key={item.id}>
+                  <td data-label="Products">{item.products}</td>
+                  <td data-label="Quantity">{item.quantity}</td>
+                  <td data-label="Price">{item.price}</td>
+                  <td data-label="Actions">
+                    <div className="raw-action-btns">
+                      <button
+                        type="button"
+                        className="raw-edit-btn"
+                        onClick={() => handleEdit(item.id)}
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        className="raw-delete-btn"
+                        onClick={() => handleDelete(item.id)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
 
     </div>
 
