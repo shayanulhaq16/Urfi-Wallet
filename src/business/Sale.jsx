@@ -233,6 +233,7 @@ function Sale() {
                             <th>Total</th>
                             <th>Received</th>
                             <th>Remaining</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
 
@@ -247,24 +248,42 @@ function Sale() {
                                     <td data-label="Previous Balance">{item.previous_balance}</td>
                                     <td data-label="Total">{item.current_price + item.previous_balance}</td>
                                     <td data-label="Received">{item.received_amount}</td>
-                                    <td data-label="Remaining">{(Number(item.current_price) + Number(item.previous_balance)) - Number(item.received_amount)}</td>
+                                    <td data-label="Remaining">
+                                        {(Number(item.current_price) + Number(item.previous_balance)) - Number(item.received_amount)}
+                                    </td>
+                                    <td data-label="Actions">
+                                        <div className="sale-action-btns">
+                                            <button
+                                                type="button"
+                                                className="sale-edit-btn"
+                                                onClick={() => handleEdit(item)}
+                                            >
+                                                Edit
+                                            </button>
+                                            <button
+                                                type="button"
+                                                className="sale-delete-btn"
+                                                onClick={() => handleDelete(item.id)}
+                                            >
+                                                Delete
+                                            </button>
+                                        </div>
+                                    </td>
                                 </tr>
-                            )
+                            );
                         })}
-
-
                     </tbody>
                 </table>
             </div>
 
-<footer className="sale-footer">
-  <p>
-    Built by &ensp;
-    <a href="https://shayan-ul-haq-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
-      Shayan Ul Haq
-    </a>
-  </p>
-</footer>
+            <footer className="sale-footer">
+                <p>
+                    Built by &ensp;
+                    <a href="https://shayan-ul-haq-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        Shayan Ul Haq
+                    </a>
+                </p>
+            </footer>
 
         </div>
 

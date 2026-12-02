@@ -103,107 +103,126 @@ function CashPurchase() {
     }, [])
 
     return (
-    
-<div className="cash-page">
 
-    {/* HEADER */}
-    <div className="cash-header">
-        <h2>Cash Purchase</h2>
+        <div className="cash-page">
 
-        <Link to="../homeexpense" className="emoji-link">
-            <span className="cash-header-img">🏠</span>
-        </Link>
+            {/* HEADER */}
+            <div className="cash-header">
+                <h2>Cash Purchase</h2>
 
-        <div className="cash-header-action">
-            <Link to="/materials" className="cash-nav-link">
-                ← Raw Materials
-            </Link>
+                <Link to="../homeexpense" className="emoji-link">
+                    <span className="cash-header-img">🏠</span>
+                </Link>
 
-            <button
-                type="button"
-                className="cash-pdf-btn"
-                title="Download Purchase PDF"
-            >
-                <span>↓</span> PDF
-            </button>
+                <div className="cash-header-action">
+                    <Link to="/materials" className="cash-nav-link">
+                        ← Raw Materials
+                    </Link>
+
+                    <button
+                        type="button"
+                        className="cash-pdf-btn"
+                        title="Download Purchase PDF"
+                    >
+                        <span>↓</span> PDF
+                    </button>
+                </div>
+            </div>
+
+            {/* PURCHASE FORM */}
+            <form className="cash-form">
+
+                <label>
+                    Product Name
+                    <input
+                        type="text"
+                        placeholder="e.g. Sugar, Flour, Oil"
+                        value={products}
+                        onChange={(e) => setProducts(e.target.value)}
+                    />
+                </label>
+
+                <label>
+                    Quantity
+                    <input
+                        type="text"
+                        placeholder="e.g. 5 KG, 2 Bags"
+                        value={quantity}
+                        onChange={(e) => setQuantity(e.target.value)}
+                    />
+                </label>
+
+                <label>
+                    Price
+                    <input
+                        type="number"
+                        placeholder="0"
+                        min="0"
+                        value={price}
+                        onChange={(e) => setPrice(e.target.value)}
+                    />
+                </label>
+
+                <button
+                    type="button"
+                    className="cash-add-btn"
+                    onClick={addData}
+                >
+                    Add Purchase
+                </button>
+
+            </form>
+
+            {/* PURCHASE TABLE */}
+            <div className="cash-table-wrapper">
+                <table className="cash-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {allCashPurchase.map((item) => (
+                            <tr key={item.id}>
+                                <td data-label="Product">{item.products}</td>
+                                <td data-label="Quantity">{item.quantity}</td>
+                                <td data-label="Price">{item.price}</td>
+                                <td data-label="Actions">
+                                    <div className="cash-action-btns">
+                                        <button
+                                            type="button"
+                                            className="cash-edit-btn"
+                                            onClick={() => handleEdit(item)}
+                                        >
+                                            Edit
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className="cash-delete-btn"
+                                            onClick={() => handleDelete(item.id)}
+                                        >
+                                            Delete
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            <footer className="cash-footer">
+                <p>
+                    Built by &ensp;
+                    <a href="https://shayan-ul-haq-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        Shayan Ul Haq
+                    </a>
+                </p>
+            </footer>
         </div>
-    </div>
-
-    {/* PURCHASE FORM */}
-    <form className="cash-form">
-
-        <label>
-            Product Name
-            <input
-                type="text"
-                placeholder="e.g. Sugar, Flour, Oil"
-                value={products}
-                onChange={(e) => setProducts(e.target.value)}
-            />
-        </label>
-
-        <label>
-            Quantity
-            <input
-                type="text"
-                placeholder="e.g. 5 KG, 2 Bags"
-                value={quantity}
-                onChange={(e) => setQuantity(e.target.value)}
-            />
-        </label>
-
-        <label>
-            Price
-            <input
-                type="number"
-                placeholder="0"
-                min="0"
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-            />
-        </label>
-
-        <button
-            type="button"
-            className="cash-add-btn"
-            onClick={addData}
-        >
-            Add Purchase
-        </button>
-
-    </form>
-
-    {/* PURCHASE TABLE */}
-    <div className="cash-table-wrapper">
-        <table className="cash-table">
-            <thead>
-                <tr>
-                    <th>Product</th>
-                    <th>Quantity</th>
-                    <th>Price</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                {allCashPurchase.map((item) => (
-                    <tr key={item.id}>
-                        <td data-label="Product">{item.products}</td>
-                        <td data-label="Quantity">{item.quantity}</td>
-                        <td data-label="Price">{item.price}</td>
-                    </tr>
-                ))}
-            </tbody>
-        </table>
-    </div>
-<footer className="cash-footer">
-  <p>
-    Built by &ensp;
-    <a href="https://shayan-ul-haq-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
-      Shayan Ul Haq
-    </a>
-  </p>
-</footer>
-</div>
 
     );
 }
