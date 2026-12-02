@@ -46,6 +46,10 @@
   border-radius: 10px;
 }
 
+.home-header-img{
+  font-size: 28px;
+}
+
 /* PDF BUTTON */
 
 .raw-pdf-btn {
