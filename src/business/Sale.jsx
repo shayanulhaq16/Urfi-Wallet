@@ -30,6 +30,8 @@ function Sale() {
     const [receivedAmount, setReceivedAmount] = useState("");
     const [remainingBalance, setRemainingBalance] = useState("");
 
+    const [editId, setEditId] = useState("");
+
     const emptyAllInputs = () => {
         setCutomerName("")
         setProducts("")
@@ -55,18 +57,36 @@ function Sale() {
                 received_amount: receivedAmount,
             }
 
-            const { error } = await supabase
-                .from('sales')
-                .insert(obj)
+            if (!editId) {
 
+                const { error } = await supabase
+                    .from('sales')
+                    .insert(obj)
 
-            if (!error) {
-                emptyAllInputs()
-                setGetDataFlag(!getDataFlag)
+                if (!error) {
+                    emptyAllInputs()
+                    setGetDataFlag(!getDataFlag)
 
+                } else {
+                    console.log(error.message);
+                }
             } else {
-                console.log(error.message);
+                const { error } = await supabase
+                    .from('sales')
+                    .update(obj)
+                    .eq('id', editId)
+
+                if (!error) {
+                    emptyAllInputs()
+                    setGetDataFlag(!getDataFlag)
+                    setEditId("")
+
+                } else {
+                    console.log(error.message);
+                }
             }
+
+
 
         } catch (error) {
             console.log(error?.message || error);
@@ -92,6 +112,65 @@ function Sale() {
             } else {
                 setAllSale(data)
             }
+
+        } catch (error) {
+            console.log(error?.message || error);
+
+        }
+
+    }
+
+    const handleDelete = async (id) => {
+
+        if (!confirm("Do you want to delete it?")) {
+            return false;
+        }
+
+        try {
+
+            const { error } = await supabase
+                .from('sales')
+                .delete()
+                .eq('id', id)
+
+            if (error) {
+                console.log(error.message);
+
+            }
+            else {
+                setGetDataFlag(!getDataFlag);
+            }
+
+        } catch (error) {
+            console.log(error?.message || error);
+
+        }
+
+    }
+
+    const handleEdit = async (id) => {
+        setEditId(id)
+        try {
+
+            const { data, error } = await supabase
+                .from('sales')
+                .select()
+                .eq("id", id)
+
+            if (error) {
+                console.log(error.message);
+
+            } else {
+                setCutomerName(data[0].customer_name)
+                setProducts(data[0].product_name)
+                setQuantity(data[0].quantity)
+                setCurrentBalance(data[0].current_price)
+                setPreviousBalance(data[0].previous_balance)
+                setReceivedAmount(data[0].received_amount)
+
+            }
+
+
 
         } catch (error) {
             console.log(error?.message || error);
@@ -216,7 +295,11 @@ function Sale() {
                 </label>
 
                 <button type="button" className="sale-add-btn" onClick={addData}>
-                    Add Sale
+                    {editId
+                        ?
+                        "Update Sale"
+                        :
+                        "Add Sale"}
                 </button>
             </form>
 
@@ -233,6 +316,7 @@ function Sale() {
                             <th>Total</th>
                             <th>Received</th>
                             <th>Remaining</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
 
@@ -247,24 +331,42 @@ function Sale() {
                                     <td data-label="Previous Balance">{item.previous_balance}</td>
                                     <td data-label="Total">{item.current_price + item.previous_balance}</td>
                                     <td data-label="Received">{item.received_amount}</td>
-                                    <td data-label="Remaining">{(Number(item.current_price) + Number(item.previous_balance)) - Number(item.received_amount)}</td>
+                                    <td data-label="Remaining">
+                                        {(Number(item.current_price) + Number(item.previous_balance)) - Number(item.received_amount)}
+                                    </td>
+                                    <td data-label="Actions">
+                                        <div className="sale-action-btns">
+                                            <button
+                                                type="button"
+                                                className="sale-edit-btn"
+                                                onClick={() => handleEdit(item.id)}
+                                            >
+                                                Edit
+                                            </button>
+                                            <button
+                                                type="button"
+                                                className="sale-delete-btn"
+                                                onClick={() => handleDelete(item.id)}
+                                            >
+                                                Delete
+                                            </button>
+                                        </div>
+                                    </td>
                                 </tr>
-                            )
+                            );
                         })}
-
-
                     </tbody>
                 </table>
             </div>
 
-<footer className="sale-footer">
-  <p>
-    Built by &ensp;
-    <a href="https://shayan-ul-haq-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
-      Shayan Ul Haq
-    </a>
-  </p>
-</footer>
+            <footer className="sale-footer">
+                <p>
+                    Built by &ensp;
+                    <a href="https://shayan-ul-haq-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        Shayan Ul Haq
+                    </a>
+                </p>
+            </footer>
 
         </div>
 
