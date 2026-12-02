@@ -3,10 +3,10 @@
 2)Pages => login
 
 date bhi add kerni ha
-uptade or delete ka funtion lagana ha
-eik page bana ha jis me zarori chezein likhi jaye jese washar khatm ho gaye waghera
+eik page bana ha jis me zarori chezein likhi jaye jese washar khatm ho gaye waghera $$
 
 spinners add kernay ha
+sweetalert add kerna ha
 
 .env ko .gitignore me dalna ha
 
