@@ -450,3 +450,30 @@
         flex-wrap: nowrap;
     }
 }
+
+/* ===== FOOTER ===== */
+
+.sale-footer {
+  margin-top: 15px;
+  padding-top: 18px;
+  border-top: 1px solid #293b30;
+  text-align: center;
+  font-size: 13px;
+  color: #78877c;
+}
+
+.sale-footer p {
+  margin: 0;
+}
+
+.sale-footer a {
+  color: #5ce0a0;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.sale-footer a:hover {
+  color: #20b879;
+  text-decoration: underline;
+}

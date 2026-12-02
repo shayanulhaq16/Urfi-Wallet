@@ -195,7 +195,14 @@ function CashPurchase() {
             </tbody>
         </table>
     </div>
-
+<footer className="cash-footer">
+  <p>
+    Built by &ensp;
+    <a href="https://shayan-ul-haq-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
+      Shayan Ul Haq
+    </a>
+  </p>
+</footer>
 </div>
 
     );

@@ -275,3 +275,30 @@
   }
 
 }
+
+/* ===== FOOTER ===== */
+
+.homeexpense-footer {
+  margin-top: 15px;
+  padding-top: 18px;
+  border-top: 1px solid #293b30;
+  text-align: center;
+  font-size: 13px;
+  color: #78877c;
+}
+
+.homeexpense-footer p {
+  margin: 0;
+}
+
+.homeexpense-footer a {
+  color: #5ce0a0;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.homeexpense-footer a:hover {
+  color: #20b879;
+  text-decoration: underline;
+}
