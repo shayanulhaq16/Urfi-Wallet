@@ -30,6 +30,8 @@ function Sale() {
     const [receivedAmount, setReceivedAmount] = useState("");
     const [remainingBalance, setRemainingBalance] = useState("");
 
+    const [editId, setEditId] = useState("");
+
     const emptyAllInputs = () => {
         setCutomerName("")
         setProducts("")
@@ -55,18 +57,36 @@ function Sale() {
                 received_amount: receivedAmount,
             }
 
-            const { error } = await supabase
-                .from('sales')
-                .insert(obj)
+            if (!editId) {
 
+                const { error } = await supabase
+                    .from('sales')
+                    .insert(obj)
 
-            if (!error) {
-                emptyAllInputs()
-                setGetDataFlag(!getDataFlag)
+                if (!error) {
+                    emptyAllInputs()
+                    setGetDataFlag(!getDataFlag)
 
+                } else {
+                    console.log(error.message);
+                }
             } else {
-                console.log(error.message);
+                const { error } = await supabase
+                    .from('sales')
+                    .update(obj)
+                    .eq('id', editId)
+
+                if (!error) {
+                    emptyAllInputs()
+                    setGetDataFlag(!getDataFlag)
+                    setEditId("")
+
+                } else {
+                    console.log(error.message);
+                }
             }
+
+
 
         } catch (error) {
             console.log(error?.message || error);
@@ -117,9 +137,40 @@ function Sale() {
                 console.log(error.message);
 
             }
-            else{
+            else {
                 setGetDataFlag(!getDataFlag);
             }
+
+        } catch (error) {
+            console.log(error?.message || error);
+
+        }
+
+    }
+
+    const handleEdit = async (id) => {
+        setEditId(id)
+        try {
+
+            const { data, error } = await supabase
+                .from('sales')
+                .select()
+                .eq("id", id)
+
+            if (error) {
+                console.log(error.message);
+
+            } else {
+                setCutomerName(data[0].customer_name)
+                setProducts(data[0].product_name)
+                setQuantity(data[0].quantity)
+                setCurrentBalance(data[0].current_price)
+                setPreviousBalance(data[0].previous_balance)
+                setReceivedAmount(data[0].received_amount)
+
+            }
+
+
 
         } catch (error) {
             console.log(error?.message || error);
@@ -244,7 +295,11 @@ function Sale() {
                 </label>
 
                 <button type="button" className="sale-add-btn" onClick={addData}>
-                    Add Sale
+                    {editId
+                        ?
+                        "Update Sale"
+                        :
+                        "Add Sale"}
                 </button>
             </form>
 
@@ -284,7 +339,7 @@ function Sale() {
                                             <button
                                                 type="button"
                                                 className="sale-edit-btn"
-                                                onClick={() => handleEdit(item)}
+                                                onClick={() => handleEdit(item.id)}
                                             >
                                                 Edit
                                             </button>
