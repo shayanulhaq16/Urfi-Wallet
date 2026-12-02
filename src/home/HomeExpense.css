@@ -276,6 +276,46 @@
 
 }
 
+/* ===== RAW TABLE ACTION BUTTONS ===== */
+
+.raw-action-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.raw-edit-btn,
+.raw-delete-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.raw-edit-btn {
+  background: #1d3427;
+  color: #5ce0a0;
+  border: 1px solid #365541;
+}
+
+.raw-edit-btn:hover {
+  background: #15945e;
+  color: #ffffff;
+  border-color: #20b879;
+}
+
+.raw-delete-btn {
+  background: #2a1618;
+  color: #ff7b88;
+  border: 1px solid #5c282d;
+}
+
+.raw-delete-btn:hover {
+  background: #c93b4b;
+  color: #ffffff;
+  border-color: #e05262;
 /* ===== FOOTER ===== */
 
 .homeexpense-footer {
