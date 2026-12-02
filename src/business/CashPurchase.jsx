@@ -92,6 +92,34 @@ function CashPurchase() {
         }
     }
 
+    const handleDelete = async (id) => {
+    
+            if (!confirm("Do you want to delete it?")) {
+                return false;
+            }
+    
+            try {
+    
+                const { error } = await supabase
+                    .from('cash_materials')
+                    .delete()
+                    .eq('id', id)
+    
+                if (error) {
+                    console.log(error.message);
+    
+                }
+                else {
+                    setFlag(!flag);
+                }
+    
+            } catch (error) {
+                console.log(error?.message || error);
+    
+            }
+    
+        }
+
 
     useEffect(() => {
         gettingCashPurchase();
@@ -196,7 +224,7 @@ function CashPurchase() {
                                         <button
                                             type="button"
                                             className="cash-edit-btn"
-                                            onClick={() => handleEdit(item)}
+                                            onClick={() => handleEdit(item.id)}
                                         >
                                             Edit
                                         </button>
