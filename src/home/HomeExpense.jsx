@@ -13,6 +13,8 @@ const HomeExpense = () => {
 
   const [allExpense, setAllExpense] = useState([]);
 
+  const [flag, setFlag] = useState(false)
+
   const emptyValues = () => {
     setProducts("");
     setQuantity("")
@@ -68,9 +70,37 @@ const HomeExpense = () => {
     }
   };
 
+  const handleDelete = async (id) => {
+
+        if (!confirm("Do you want to delete it?")) {
+            return false;
+        }
+
+        try {
+
+            const { error } = await supabase
+                .from('home_expenses')
+                .delete()
+                .eq('id', id)
+
+            if (error) {
+                console.log(error.message);
+
+            }
+            else {
+                setFlag(!flag)
+            }
+
+        } catch (error) {
+            console.log(error?.message || error);
+
+        }
+
+    }
+
   useEffect(() => {
     gettingData()
-  }, [])
+  }, [flag])
 
   return (
 
@@ -159,7 +189,7 @@ const HomeExpense = () => {
                 <button
                   type="button"
                   className="raw-edit-btn"
-                  onClick={() => handleEdit(item)}
+                  onClick={() => handleEdit(item.id)}
                 >
                   Edit
                 </button>
