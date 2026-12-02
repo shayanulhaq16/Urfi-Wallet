@@ -103,6 +103,33 @@ function Materials() {
 
   }
 
+   const handleDelete = async (id) => {
+  
+          if (!confirm("Do you want to delete it?")) {
+              return false;
+          }
+  
+          try {
+  
+              const { error } = await supabase
+                  .from('materials')
+                  .delete()
+                  .eq('id', id)
+  
+              if (error) {
+                  console.log(error.message);
+  
+              }
+              else {
+                  setGetDataFlag(!getDataFlag);
+              }
+  
+          } catch (error) {
+              console.log(error?.message || error);
+  
+          }
+  
+      }
 
   useEffect(() => {
     gettingMaterialData()
