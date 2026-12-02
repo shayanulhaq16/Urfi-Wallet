@@ -19,6 +19,30 @@ const HomeExpense = () => {
     setPrice("")
   }
 
+  const gettingData = async () => {
+
+    try {
+      const { data, error } = await supabase
+        .from('home_expenses')
+        .select('*')
+        .order("id", { ascending: false })
+
+
+      if (error) {
+        console.log(error.message);
+
+      } else {
+        setAllExpense(data)
+      }
+
+    } catch (error) {
+      console.error('Error fetching data:', error.message);
+
+    }
+  }
+
+
+
   const addData = async () => {
     try {
 
@@ -35,13 +59,18 @@ const HomeExpense = () => {
       if (error) {
         console.log(error.message);
 
-      }else{
+      } else {
         emptyValues()
+        gettingData()
       }
     } catch (error) {
       console.log(error?.message || error);
     }
   };
+
+  useEffect(() => {
+    gettingData()
+  }, [])
 
   return (
 
@@ -121,23 +150,16 @@ const HomeExpense = () => {
 
           <tbody>
 
-            <tr>
-              <td data-label="Products">Sugar</td>
-              <td data-label="Quantity">5 KG</td>
-              <td data-label="Price">Rs. 750</td>
-            </tr>
-
-            <tr>
-              <td data-label="Products">Milk</td>
-              <td data-label="Quantity">2 Litre</td>
-              <td data-label="Price">Rs. 400</td>
-            </tr>
-
-            <tr>
-              <td data-label="Products">Cooking Oil</td>
-              <td data-label="Quantity">3 Litre</td>
-              <td data-label="Price">Rs. 1800</td>
-            </tr>
+            {allExpense.map((item) => {
+              return (
+                <tr key={item.id}>
+                  <td data-label="Products">{item.products}</td>
+                  <td data-label="Quantity">{item.quantity}</td>
+                  <td data-label="Price">{item.price}</td>
+                </tr>
+              )
+            }
+            )}
 
           </tbody>
 
