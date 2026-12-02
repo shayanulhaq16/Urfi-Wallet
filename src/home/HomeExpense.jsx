@@ -137,35 +137,47 @@ const HomeExpense = () => {
       {/* EXPENSE TABLE */}
 
       <div className="raw-table-wrapper">
+  <table className="raw-table">
+    <thead>
+      <tr>
+        <th>Products</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
 
-        <table className="raw-table">
-
-          <thead>
-            <tr>
-              <th>Products</th>
-              <th>Quantity</th>
-              <th>Price</th>
-            </tr>
-          </thead>
-
-          <tbody>
-
-            {allExpense.map((item) => {
-              return (
-                <tr key={item.id}>
-                  <td data-label="Products">{item.products}</td>
-                  <td data-label="Quantity">{item.quantity}</td>
-                  <td data-label="Price">{item.price}</td>
-                </tr>
-              )
-            }
-            )}
-
-          </tbody>
-
-        </table>
-
-      </div>
+    <tbody>
+      {allExpense.map((item) => {
+        return (
+          <tr key={item.id}>
+            <td data-label="Products">{item.products}</td>
+            <td data-label="Quantity">{item.quantity}</td>
+            <td data-label="Price">{item.price}</td>
+            <td data-label="Actions">
+              <div className="raw-action-btns">
+                <button
+                  type="button"
+                  className="raw-edit-btn"
+                  onClick={() => handleEdit(item)}
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  className="raw-delete-btn"
+                  onClick={() => handleDelete(item.id)}
+                >
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
 
     </div>
 
