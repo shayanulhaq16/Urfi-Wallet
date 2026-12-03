@@ -2,9 +2,8 @@
 2)Home
 2)Pages => login
 
-date bhi add kerni ha
+
 login restriction
-pdf ki functionality
 note page per voice lagana
 spinners add kernay ha
 sweetalert add kerna ha

@@ -3,6 +3,10 @@ import "./restockNotes.css";
 import { useEffect, useState } from "react";
 import supabase from "../credentials";
 
+
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
+
 function RestockNotes() {
 
 
@@ -62,7 +66,7 @@ function RestockNotes() {
             const { data, error } = await supabase
                 .from('restock_notes')
                 .select()
-                 .order('id', { ascending: false })
+                .order('id', { ascending: false })
 
             if (error) {
                 console.error(error.message);
@@ -124,6 +128,40 @@ function RestockNotes() {
 
     }
 
+    const downloadPDF = () => {
+
+         if(!confirm("Download Notes Report")){
+            return;
+        }
+
+        const doc = new jsPDF();
+
+        doc.text("Points / Notes Report", 14, 15);
+
+        autoTable(doc, {
+            startY: 25,
+            head: [[
+                "Date",
+                "Priority",
+                "Note"
+            ]],
+            body: allPoints.map((item) => [
+                item.created_at
+                    ? new Date(item.created_at).toLocaleDateString("en-GB")
+                    : "",
+                item.priority,
+                item.note_text
+            ]),
+            styles: { fontSize: 8, cellPadding: 3 },
+            theme: "grid",
+            columnStyles: {
+                2: { cellWidth: 120 }
+            }
+        });
+
+        doc.save("Points-Notes-Report.pdf");
+    };
+
     useEffect(() => {
         gettingData()
     }, [flag])
@@ -152,6 +190,7 @@ function RestockNotes() {
                         type="button"
                         className="note-pdf-btn"
                         title="Download Purchase PDF"
+                        onClick={downloadPDF}
                     >
                         <span>↓</span> PDF
                     </button>
@@ -180,11 +219,11 @@ function RestockNotes() {
 
                 <button type="button" className="note-add-btn" onClick={addPoint}>
                     {editId
-                    ?
-                    "Update Note"
-                    :
-                    "Save Note"
-                }
+                        ?
+                        "Update Note"
+                        :
+                        "Save Note"
+                    }
                 </button>
             </form>
 
@@ -194,43 +233,43 @@ function RestockNotes() {
                     {allPoints.map(item => {
                         return (
 
-                            
-<li key={item.id} className="note-item">
 
-    <span className="note-row-date">
-        {item.created_at &&
-            new Date(item.created_at).toLocaleDateString("en-GB")}
-    </span>
+                            <li key={item.id} className="note-item">
 
-    <div className="note-item-content">
-        <span className={`note-badge note-badge-${item.priority === "High" ? "urgent" : "normal"}`}>
-            {item.priority}
-        </span>
+                                <span className="note-row-date">
+                                    {item.created_at &&
+                                        new Date(item.created_at).toLocaleDateString("en-GB")}
+                                </span>
 
-        <p className="note-text">
-            {item.note_text}
-        </p>
-    </div>
+                                <div className="note-item-content">
+                                    <span className={`note-badge note-badge-${item.priority === "High" ? "urgent" : "normal"}`}>
+                                        {item.priority}
+                                    </span>
 
-    <div className="note-action-btns">
-        <button
-            type="button"
-            className="note-edit-btn"
-            onClick={() => editPoint(item.id)}
-        >
-            Edit
-        </button>
+                                    <p className="note-text">
+                                        {item.note_text}
+                                    </p>
+                                </div>
 
-        <button
-            type="button"
-            className="note-delete-btn"
-            onClick={() => deletePoint(item.id)}
-        >
-            Delete
-        </button>
-    </div>
+                                <div className="note-action-btns">
+                                    <button
+                                        type="button"
+                                        className="note-edit-btn"
+                                        onClick={() => editPoint(item.id)}
+                                    >
+                                        Edit
+                                    </button>
 
-</li>
+                                    <button
+                                        type="button"
+                                        className="note-delete-btn"
+                                        onClick={() => deletePoint(item.id)}
+                                    >
+                                        Delete
+                                    </button>
+                                </div>
+
+                            </li>
 
                         )
                     })}
