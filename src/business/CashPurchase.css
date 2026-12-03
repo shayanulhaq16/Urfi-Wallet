@@ -540,3 +540,30 @@
     border-radius: 7px;
   }
 }
+
+.cash-row {
+  position: relative;
+}
+
+.cash-row-date {
+  position: absolute;
+  top: 4px;
+  right: 10px;
+  font-size: 10px;
+  line-height: 1;
+  color: #8ea395;
+  pointer-events: none;
+}
+
+@media (max-width: 650px) {
+  .cash-table tbody tr.cash-row {
+    position: relative;
+    padding-top: 22px;
+  }
+
+  .cash-row-date {
+    top: 7px;
+    right: 12px;
+    font-size: 10px;
+  }
+}

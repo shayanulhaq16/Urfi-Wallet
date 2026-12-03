@@ -358,8 +358,16 @@ function Sale() {
                     <tbody>
                         {allSale.map((item) => {
                             return (
-                                <tr key={item.id}>
-                                    <td data-label="Customer">{item.customer_name}</td>
+                                <tr key={item.id} className="sale-row">
+                                    <td data-label="Customer">
+                                        <span className="sale-row-date">
+                                            {item.created_at
+                                                &&
+                                                new Date(item.created_at).toLocaleDateString("en-GB")
+                                            }
+                                        </span>
+                                        {item.customer_name}
+                                    </td>
                                     <td data-label="Product">{item.product_name}</td>
                                     <td data-label="Quantity">{item.quantity}</td>
                                     <td data-label="Price">{item.current_price}</td>

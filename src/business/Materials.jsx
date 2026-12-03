@@ -62,32 +62,32 @@ function Materials() {
 
       if (!editId) {
 
-                const { error } = await supabase
-                    .from('materials')
-                    .insert(obj)
+        const { error } = await supabase
+          .from('materials')
+          .insert(obj)
 
-                if (!error) {
-                    emptyAllInputs()
-                    setGetDataFlag(!getDataFlag)
+        if (!error) {
+          emptyAllInputs()
+          setGetDataFlag(!getDataFlag)
 
-                } else {
-                    console.log(error.message);
-                }
-            } else {
-                const { error } = await supabase
-                    .from('materials')
-                    .update(obj)
-                    .eq('id', editId)
+        } else {
+          console.log(error.message);
+        }
+      } else {
+        const { error } = await supabase
+          .from('materials')
+          .update(obj)
+          .eq('id', editId)
 
-                if (!error) {
-                    emptyAllInputs()
-                    setGetDataFlag(!getDataFlag)
-                    setEditId("")
+        if (!error) {
+          emptyAllInputs()
+          setGetDataFlag(!getDataFlag)
+          setEditId("")
 
-                } else {
-                    console.log(error.message);
-                }
-            }
+        } else {
+          console.log(error.message);
+        }
+      }
 
     } catch (error) {
       console.log(error?.message || error);
@@ -120,65 +120,65 @@ function Materials() {
 
   }
 
-   const handleDelete = async (id) => {
-  
-          if (!confirm("Do you want to delete it?")) {
-              return false;
-          }
-  
-          try {
-  
-              const { error } = await supabase
-                  .from('materials')
-                  .delete()
-                  .eq('id', id)
-  
-              if (error) {
-                  console.log(error.message);
-  
-              }
-              else {
-                  setGetDataFlag(!getDataFlag);
-              }
-  
-          } catch (error) {
-              console.log(error?.message || error);
-  
-          }
-  
+  const handleDelete = async (id) => {
+
+    if (!confirm("Do you want to delete it?")) {
+      return false;
+    }
+
+    try {
+
+      const { error } = await supabase
+        .from('materials')
+        .delete()
+        .eq('id', id)
+
+      if (error) {
+        console.log(error.message);
+
+      }
+      else {
+        setGetDataFlag(!getDataFlag);
       }
 
-      const handleEdit = async (id) => {
-        setEditId(id)
-        try {
-
-            const { data, error } = await supabase
-                .from('materials')
-                .select()
-                .eq("id", id)
-
-            if (error) {
-                console.log(error.message);
-
-            } else {
-              console.log(data);
-              
-                setSupplier(data[0].supplier)
-                serMaterial(data[0].material)
-                setQuantity(data[0].quantity)
-                setCurrentBalance(data[0].current_balance)
-                setPreviousBalance(data[0].previous_balance)
-                setPaidAmount(data[0].paid_amount)
-            }
-
-
-
-        } catch (error) {
-            console.log(error?.message || error);
-
-        }
+    } catch (error) {
+      console.log(error?.message || error);
 
     }
+
+  }
+
+  const handleEdit = async (id) => {
+    setEditId(id)
+    try {
+
+      const { data, error } = await supabase
+        .from('materials')
+        .select()
+        .eq("id", id)
+
+      if (error) {
+        console.log(error.message);
+
+      } else {
+        console.log(data);
+
+        setSupplier(data[0].supplier)
+        serMaterial(data[0].material)
+        setQuantity(data[0].quantity)
+        setCurrentBalance(data[0].current_balance)
+        setPreviousBalance(data[0].previous_balance)
+        setPaidAmount(data[0].paid_amount)
+      }
+
+
+
+    } catch (error) {
+      console.log(error?.message || error);
+
+    }
+
+  }
 
   useEffect(() => {
     gettingMaterialData()
@@ -204,38 +204,38 @@ function Materials() {
 
       {/* Header */}
       <div className="raw-header">
-  <div className="raw-header-top">
-    <h2>Raw Materials</h2>
+        <div className="raw-header-top">
+          <h2>Raw Materials</h2>
 
-    <div className="raw-header-emojis">
-      <Link to={"../homeexpense"} className="emoji-link" title="Home Expense">
-        <span className="raw-header-img">🏠</span>
-      </Link>
+          <div className="raw-header-emojis">
+            <Link to={"../homeexpense"} className="emoji-link" title="Home Expense">
+              <span className="raw-header-img">🏠</span>
+            </Link>
 
-      <Link to="../restocknote" className="emoji-link" title="Important Notes">
-        <span className="raw-header-img">📝</span>
-      </Link>
-    </div>
-  </div>
+            <Link to="../restocknote" className="emoji-link" title="Important Notes">
+              <span className="raw-header-img">📝</span>
+            </Link>
+          </div>
+        </div>
 
-  <div className="raw-header-actions">
-    <Link to={"/sale"} className="raw-nav-link">
-      Sale →
-    </Link>
+        <div className="raw-header-actions">
+          <Link to={"/sale"} className="raw-nav-link">
+            Sale →
+          </Link>
 
-    <Link to="/cashpurchase" className="raw-nav-link">
-      Cash Purchase →
-    </Link>
+          <Link to="/cashpurchase" className="raw-nav-link">
+            Cash Purchase →
+          </Link>
 
-    <button
-      type="button"
-      className="raw-pdf-btn"
-      title="Download Purchase PDF"
-    >
-      <span>↓</span> PDF
-    </button>
-  </div>
-</div>
+          <button
+            type="button"
+            className="raw-pdf-btn"
+            title="Download Purchase PDF"
+          >
+            <span>↓</span> PDF
+          </button>
+        </div>
+      </div>
 
       {/* Purchase Form */}
       <form className="raw-form">
@@ -325,10 +325,10 @@ function Materials() {
 
         <button type="button" className="raw-add-btn" onClick={addData}>
           {editId
-                        ?
-                        "Update Purchase"
-                        :
-                        "Add Purchase"}
+            ?
+            "Update Purchase"
+            :
+            "Add Purchase"}
         </button>
 
       </form>
@@ -354,8 +354,15 @@ function Materials() {
           <tbody>
             {allMaterials.map((item) => {
               return (
-                <tr key={item.id}>
-                  <td data-label="Supplier">{item.supplier}</td>
+                <tr key={item.id} className="raw-row">
+                  <td data-label="Supplier">
+                    <span className="raw-row-date">
+                      {item.created_at
+                        &&
+                        new Date(item.created_at).toLocaleDateString("en-GB")
+                      }
+                    </span>
+                    {item.supplier}</td>
                   <td data-label="Material">{item.material}</td>
                   <td data-label="Quantity">{item.quantity}</td>
                   <td data-label="Price">{item.current_balance}</td>
