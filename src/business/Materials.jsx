@@ -204,30 +204,38 @@ function Materials() {
 
       {/* Header */}
       <div className="raw-header">
-        <h2>Raw Materials</h2>
+  <div className="raw-header-top">
+    <h2>Raw Materials</h2>
 
-        <Link to={"../homeexpense"} className="emoji-link">
-          <span className="raw-header-img">🏠</span>
-        </Link>
+    <div className="raw-header-emojis">
+      <Link to={"../homeexpense"} className="emoji-link" title="Home Expense">
+        <span className="raw-header-img">🏠</span>
+      </Link>
 
-        <div className="raw-header-actions">
-          <Link to={"/sale"} className="raw-nav-link">
-            Sale →
-          </Link>
+      <Link to="/restock-notes" className="emoji-link" title="Important Notes">
+        <span className="raw-header-img">📝</span>
+      </Link>
+    </div>
+  </div>
 
-          <Link to="/cashpurchase" className="raw-nav-link">
-            Cash Purchase →
-          </Link>
+  <div className="raw-header-actions">
+    <Link to={"/sale"} className="raw-nav-link">
+      Sale →
+    </Link>
 
-          <button
-            type="button"
-            className="raw-pdf-btn"
-            title="Download Purchase PDF"
-          >
-            <span>↓</span> PDF
-          </button>
-        </div>
-      </div>
+    <Link to="/cashpurchase" className="raw-nav-link">
+      Cash Purchase →
+    </Link>
+
+    <button
+      type="button"
+      className="raw-pdf-btn"
+      title="Download Purchase PDF"
+    >
+      <span>↓</span> PDF
+    </button>
+  </div>
+</div>
 
       {/* Purchase Form */}
       <form className="raw-form">
