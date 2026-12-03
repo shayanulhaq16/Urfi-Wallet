@@ -270,12 +270,14 @@
 }
 
 /* ===== FOOTER ===== */
-
 .note-footer {
-  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
   padding-top: 18px;
   border-top: 1px solid #293b30;
-  text-align: center;
   font-size: 13px;
   color: #78877c;
 }
@@ -294,6 +296,25 @@
 .note-footer a:hover {
   color: #20b879;
   text-decoration: underline;
+}
+
+.note-logout-btn {
+  padding: 6px 12px;
+  background: #2a1618;
+  color: #ff7b88;
+  border: 1px solid #5c282d;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.note-logout-btn:hover {
+  background: #c93b4b;
+  color: #ffffff;
+  border-color: #e05262;
 }
 
 
@@ -484,6 +505,11 @@
   .note-action-btns {
     width: 100%;
     justify-content: flex-end;
+  }
+  .note-footer {
+    align-items: center;
+    text-align: center;
+    gap: 10px;
   }
 }
 
