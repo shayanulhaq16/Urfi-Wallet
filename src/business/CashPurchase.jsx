@@ -1,5 +1,5 @@
 
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import "./CashPurchase.css";
 import supabase from "../credentials";
 import jsPDF from "jspdf";
@@ -11,21 +11,6 @@ function CashPurchase() {
 
 
 
-    const navigate = useNavigate()
-
-    const checkUser = async () => {
-        try {
-            const { data: { user } } = await supabase.auth.getUser();
-
-            if (!user) {
-                navigate("/")
-            }
-
-        } catch (error) {
-            console.log(error?.message || error);
-
-        }
-    }
 
 
     const [products, setProducts] = useState("");
@@ -206,10 +191,6 @@ function CashPurchase() {
         gettingCashPurchase();
     }, [flag])
 
-
-    useEffect(() => {
-        checkUser()
-    }, [])
 
     return (
 

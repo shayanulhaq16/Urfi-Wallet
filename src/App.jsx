@@ -5,21 +5,26 @@ import Login from "./pages/Login"
 import CashPurchase from "./business/CashPurchase";
 import HomeExpense from "./home/HomeExpense";
 import RestockNotes from "./pages/RestockNotes";
+import ProtectedRoute from "./ProtectedRoute";
 
 function App() {
 
-  return (
+return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Login />} />
-        <Route path="/sale" element={<Sale />} />
-        <Route path="/materials" element={<Materials />} />
-        <Route path="/cashpurchase" element={<CashPurchase />} />
-        <Route path="/homeexpense" element={<HomeExpense />} />
-        <Route path="/restocknote" element={<RestockNotes />} />
-      </Routes>
+        <Routes>
+            <Route path="/" element={<Login />} />
+
+            <Route element={<ProtectedRoute />}>
+                <Route path="/sale" element={<Sale />} />
+                <Route path="/materials" element={<Materials />} />
+                <Route path="/cashpurchase" element={<CashPurchase />} />
+                <Route path="/homeexpense" element={<HomeExpense />} />
+                <Route path="/restocknote" element={<RestockNotes />} />
+            </Route>
+
+        </Routes>
     </BrowserRouter>
-  )
+);
 }
 
 export default App

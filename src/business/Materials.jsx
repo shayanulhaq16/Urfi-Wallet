@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import "./materials.css";
 import supabase from "../credentials";
 import { useEffect, useState } from "react";
@@ -8,21 +8,6 @@ import autoTable from "jspdf-autotable";
 
 function Materials() {
 
-  const navigate = useNavigate()
-
-  const checkUser = async () => {
-    try {
-      const { data: { user } } = await supabase.auth.getUser();
-
-      if (!user) {
-        navigate("/")
-      }
-
-    } catch (error) {
-      console.log(error?.message || error);
-
-    }
-  }
 
   const [supplier, setSupplier] = useState("");
   const [material, serMaterial] = useState("");
@@ -240,9 +225,7 @@ function Materials() {
     setRemainingBalance(Number(totalBalance) - Number(paidAmount))
   }, [totalBalance, paidAmount])
 
-  useEffect(() => {
-    checkUser()
-  }, [])
+ 
 
 
 
