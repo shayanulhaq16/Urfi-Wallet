@@ -6,26 +6,30 @@ function RestockNotes() {
         <div className="note-page">
             {/* Header */}
             <div className="note-header">
-                <h2>Important Notes</h2>
-                <div className="note-header-actions">
+  <div className="note-header-top">
+    <h2>Important Notes</h2>
 
-                    <Link to={"../homeexpense"} className="emoji-link">
-                        <span className="note-header-img">🏠</span>
-                    </Link>
+    <div className="note-header-emojis">
+      <Link to={"../homeexpense"} className="emoji-link" title="Home Expense">
+        <span className="note-header-img">🏠</span>
+      </Link>
 
-                    <Link to="../sale" className="emoji-link">
-                        <span className="note-header-img">🏭</span>
-                    </Link>
+      <Link to="../sale" className="emoji-link" title="Sale">
+        <span className="note-header-img">🏭</span>
+      </Link>
+    </div>
+  </div>
 
-                    <button
-                        type="button"
-                        className="note-pdf-btn"
-                        title="Download Purchase PDF"
-                    >
-                        <span>↓</span> PDF
-                    </button>
-                </div>
-            </div>
+  <div className="note-header-actions">
+    <button
+      type="button"
+      className="note-pdf-btn"
+      title="Download Purchase PDF"
+    >
+      <span>↓</span> PDF
+    </button>
+  </div>
+</div>
 
             {/* Add Note Form */}
             <form className="note-form">
