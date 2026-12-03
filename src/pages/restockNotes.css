@@ -486,3 +486,23 @@
     justify-content: flex-end;
   }
 }
+
+
+/* ===== NOTE DATE POSITION ===== */
+
+.note-item {
+    position: relative;
+    padding-top: 22px;
+}
+
+.note-row-date {
+    position: absolute;
+    top: 7px;
+    right: 12px;
+    font-size: 10px;
+    line-height: 1;
+    color: #8ea395;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 2;
+}
