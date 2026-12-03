@@ -159,26 +159,26 @@ const HomeExpense = () => {
       {/* HEADER */}
 
       <div className="raw-header">
-  <div className="raw-header-top">
-    <h2>Home Expenses</h2>
+        <div className="raw-header-top">
+          <h2>Home Expenses</h2>
 
-    <div className="raw-header-emojis">
-      <Link to="../sale" className="emoji-link" title="Sale">
-        <span className="home-header-img">🏭</span>
-      </Link>
+          <div className="raw-header-emojis">
+            <Link to="../sale" className="emoji-link" title="Sale">
+              <span className="home-header-img">🏭</span>
+            </Link>
 
-      <Link to="../restocknote" className="emoji-link" title="Important Notes">
-        <span className="home-header-img">📝</span>
-      </Link>
-    </div>
-  </div>
+            <Link to="../restocknote" className="emoji-link" title="Important Notes">
+              <span className="home-header-img">📝</span>
+            </Link>
+          </div>
+        </div>
 
-  <div className="raw-header-actions">
-    <button type="button" className="raw-pdf-btn">
-      ↓ PDF
-    </button>
-  </div>
-</div>
+        <div className="raw-header-actions">
+          <button type="button" className="raw-pdf-btn">
+            ↓ PDF
+          </button>
+        </div>
+      </div>
 
       {/* EXPENSE FORM */}
 
@@ -239,46 +239,46 @@ const HomeExpense = () => {
               return (
 
 
-<tr key={item.id} className="home-row">
+                <tr key={item.id} className="home-row">
 
-    <td data-label="Products">
-        <span className="home-row-date">
-            {item.created_at &&
-                new Date(item.created_at).toLocaleDateString("en-GB")}
-        </span>
+                  <td data-label="Products">
+                    <span className="home-row-date">
+                      {item.created_at &&
+                        new Date(item.created_at).toLocaleDateString("en-GB")}
+                    </span>
 
-        <div className="home-product-box">
-            <span className="home-product-val">
-                {item.products}
-            </span>
-        </div>
-    </td>
+                    <div className="home-product-box">
+                      <span className="home-product-val">
+                        {item.products}
+                      </span>
+                    </div>
+                  </td>
 
-    <td data-label="Quantity">{item.quantity}</td>
+                  <td data-label="Quantity">{item.quantity}</td>
 
-    <td data-label="Price">{item.price}</td>
+                  <td data-label="Price">{item.price}</td>
 
-    <td data-label="Actions">
-        <div className="homeexpense-action-btns">
-            <button
-                type="button"
-                className="homeexpense-edit-btn"
-                onClick={() => handleEdit(item.id)}
-            >
-                Edit
-            </button>
+                  <td data-label="Actions">
+                    <div className="homeexpense-action-btns">
+                      <button
+                        type="button"
+                        className="homeexpense-edit-btn"
+                        onClick={() => handleEdit(item.id)}
+                      >
+                        Edit
+                      </button>
 
-            <button
-                type="button"
-                className="homeexpense-delete-btn"
-                onClick={() => handleDelete(item.id)}
-            >
-                Delete
-            </button>
-        </div>
-    </td>
+                      <button
+                        type="button"
+                        className="homeexpense-delete-btn"
+                        onClick={() => handleDelete(item.id)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
 
-</tr>
+                </tr>
 
 
 
@@ -291,10 +291,22 @@ const HomeExpense = () => {
       <footer className="homeexpense-footer">
         <p>
           Built by &ensp;
-          <a href="https://shayan-ul-haq-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://shayan-ul-haq-portfolio.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Shayan Ul Haq
           </a>
         </p>
+
+        <button
+          type="button"
+          className="homeexpense-logout-btn"
+          // onClick={handleLogout}
+        >
+          Logout
+        </button>
       </footer>
 
     </div>
