@@ -237,38 +237,51 @@ const HomeExpense = () => {
           <tbody>
             {allExpense.map((item) => {
               return (
-                <tr key={item.id} className="home-row">
-                  <td data-label="Products" className="home-product-cell">
-                    <div className="home-product-box">
-                      {item.created_at && (
-                        <span className="home-row-date">
-                          {new Date(item.created_at).toLocaleDateString("en-GB")}
-                        </span>
-                      )}
-                      <span className="home-product-val">{item.products}</span>
-                    </div>
-                  </td>
-                  <td data-label="Quantity">{item.quantity}</td>
-                  <td data-label="Price">{item.price}</td>
-                  <td data-label="Actions">
-                    <div className="homeexpense-action-btns">
-                      <button
-                        type="button"
-                        className="homeexpense-edit-btn"
-                        onClick={() => handleEdit(item.id)}
-                      >
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        className="homeexpense-delete-btn"
-                        onClick={() => handleDelete(item.id)}
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+
+
+<tr key={item.id} className="home-row">
+
+    <td data-label="Products">
+        <span className="home-row-date">
+            {item.created_at &&
+                new Date(item.created_at).toLocaleDateString("en-GB")}
+        </span>
+
+        <div className="home-product-box">
+            <span className="home-product-val">
+                {item.products}
+            </span>
+        </div>
+    </td>
+
+    <td data-label="Quantity">{item.quantity}</td>
+
+    <td data-label="Price">{item.price}</td>
+
+    <td data-label="Actions">
+        <div className="homeexpense-action-btns">
+            <button
+                type="button"
+                className="homeexpense-edit-btn"
+                onClick={() => handleEdit(item.id)}
+            >
+                Edit
+            </button>
+
+            <button
+                type="button"
+                className="homeexpense-delete-btn"
+                onClick={() => handleDelete(item.id)}
+            >
+                Delete
+            </button>
+        </div>
+    </td>
+
+</tr>
+
+
+
               );
             })}
           </tbody>
