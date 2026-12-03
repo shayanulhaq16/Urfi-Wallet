@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import "./sale.css";
 import supabase from "../credentials";
@@ -8,21 +8,6 @@ import autoTable from "jspdf-autotable";
 
 function Sale() {
 
-    const navigate = useNavigate()
-
-    const checkUser = async () => {
-        try {
-            const { data: { user } } = await supabase.auth.getUser();
-
-            if (!user) {
-                navigate("/")
-            }
-
-        } catch (error) {
-            console.log(error?.message || error);
-
-        }
-    }
 
     const [customerName, setCutomerName] = useState("");
     const [products, setProducts] = useState("");
@@ -227,9 +212,10 @@ function Sale() {
         doc.save("Sales-Report.pdf");
     };
 
-    useEffect(() => {
-        checkUser()
-    }, [])
+    
+
+
+
 
     useEffect(() => {
         gettingSalesData()
