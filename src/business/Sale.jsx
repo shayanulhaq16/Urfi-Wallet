@@ -220,6 +220,10 @@ function Sale() {
                         Raw Materials →
                     </Link>
 
+                    <Link to="/cashpurchase" className="sale-nav-link">
+                        Cash Purchase →
+                    </Link>
+
                     <button
                         type="button"
                         className="sale-pdf-btn"

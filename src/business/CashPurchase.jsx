@@ -198,6 +198,10 @@ function CashPurchase() {
   </div>
 
   <div className="cash-header-action">
+    <Link to={"/sale"} className="cash-nav-link">
+          Sale →
+        </Link>
+
     <Link to="/materials" className="cash-nav-link">
       ← Raw Materials
     </Link>
