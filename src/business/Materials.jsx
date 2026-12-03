@@ -354,7 +354,7 @@ function Materials() {
           <tbody>
             {allMaterials.map((item) => {
               return (
-                <tr key={item.id} className="sale-row">
+                <tr key={item.id} className="raw-row">
                   <td data-label="Supplier">
                     <span className="raw-row-date">
                       {item.created_at
