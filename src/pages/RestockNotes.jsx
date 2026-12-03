@@ -194,22 +194,44 @@ function RestockNotes() {
                     {allPoints.map(item => {
                         return (
 
-                            <li key={item.id} className="note-item">
-                                <div className="note-item-content">
-                                    <span className={`note-badge note-badge-${item.priority === "High" ? "urgent" : "normal"}`}>{item.priority}</span>
-                                    <p className="note-text">
-                                        {item.note_text}
-                                    </p>
-                                </div>
-                                <div className="note-action-btns">
-                                    <button type="button" className="note-edit-btn" onClick={() => { editPoint(item.id) }}>
-                                        Edit
-                                    </button>
-                                    <button type="button" className="note-delete-btn" onClick={() => { deletePoint(item.id) }}>
-                                        Delete
-                                    </button>
-                                </div>
-                            </li>
+                            
+<li key={item.id} className="note-item">
+
+    <span className="note-row-date">
+        {item.created_at &&
+            new Date(item.created_at).toLocaleDateString("en-GB")}
+    </span>
+
+    <div className="note-item-content">
+        <span className={`note-badge note-badge-${item.priority === "High" ? "urgent" : "normal"}`}>
+            {item.priority}
+        </span>
+
+        <p className="note-text">
+            {item.note_text}
+        </p>
+    </div>
+
+    <div className="note-action-btns">
+        <button
+            type="button"
+            className="note-edit-btn"
+            onClick={() => editPoint(item.id)}
+        >
+            Edit
+        </button>
+
+        <button
+            type="button"
+            className="note-delete-btn"
+            onClick={() => deletePoint(item.id)}
+        >
+            Delete
+        </button>
+    </div>
+
+</li>
+
                         )
                     })}
 
