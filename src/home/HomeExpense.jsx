@@ -154,35 +154,35 @@ const HomeExpense = () => {
   return (
 
 
-    <div className="raw-page">
+    <div className="homeexpense-page">
 
       {/* HEADER */}
 
-      <div className="raw-header">
-  <div className="raw-header-top">
-    <h2>Home Expenses</h2>
+      <div className="homeexpense-header">
+        <div className="homeexpense-header-top">
+          <h2>Home Expenses</h2>
 
-    <div className="raw-header-emojis">
-      <Link to="../sale" className="emoji-link" title="Sale">
-        <span className="home-header-img">🏭</span>
-      </Link>
+          <div className="homeexpense-header-emojis">
+            <Link to="../sale" className="emoji-link" title="Sale">
+              <span className="home-header-img">🏭</span>
+            </Link>
 
-      <Link to="/restock-notes" className="emoji-link" title="Important Notes">
-        <span className="home-header-img">📝</span>
-      </Link>
-    </div>
-  </div>
+            <Link to="/restock-notes" className="emoji-link" title="Important Notes">
+              <span className="home-header-img">📝</span>
+            </Link>
+          </div>
+        </div>
 
-  <div className="raw-header-actions">
-    <button type="button" className="raw-pdf-btn">
-      ↓ PDF
-    </button>
-  </div>
-</div>
+        <div className="homeexpense-header-actions">
+          <button type="button" className="homeexpense-pdf-btn">
+            ↓ PDF
+          </button>
+        </div>
+      </div>
 
       {/* EXPENSE FORM */}
 
-      <form className="raw-form">
+      <form className="homeexpense-form">
 
         <label>
           Products
@@ -211,24 +211,20 @@ const HomeExpense = () => {
             placeholder="0"
             min="0"
             value={price}
-            onChange={e => setPrice(e.target.value)}
+            onChange={(e) => setPrice(e.target.value)}
           />
         </label>
 
-        <button type="button" className="raw-add-btn" onClick={addData}>
-          {editId
-            ?
-            "Update Expense"
-            :
-            "Add Expense"}
+        <button type="button" className="homeexpense-add-btn" onClick={addData}>
+          {editId ? "Update Expense" : "Add Expense"}
         </button>
 
       </form>
 
       {/* EXPENSE TABLE */}
 
-      <div className="raw-table-wrapper">
-        <table className="raw-table">
+      <div className="homeexpense-table-wrapper">
+        <table className="homeexpense-table">
           <thead>
             <tr>
               <th>Products</th>
@@ -241,22 +237,31 @@ const HomeExpense = () => {
           <tbody>
             {allExpense.map((item) => {
               return (
-                <tr key={item.id}>
-                  <td data-label="Products">{item.products}</td>
+                <tr key={item.id} className="home-row">
+                  <td data-label="Products" className="home-product-cell">
+                    <div className="home-product-box">
+                      {item.created_at && (
+                        <span className="home-row-date">
+                          {new Date(item.created_at).toLocaleDateString("en-GB")}
+                        </span>
+                      )}
+                      <span className="home-product-val">{item.products}</span>
+                    </div>
+                  </td>
                   <td data-label="Quantity">{item.quantity}</td>
                   <td data-label="Price">{item.price}</td>
                   <td data-label="Actions">
-                    <div className="raw-action-btns">
+                    <div className="homeexpense-action-btns">
                       <button
                         type="button"
-                        className="raw-edit-btn"
+                        className="homeexpense-edit-btn"
                         onClick={() => handleEdit(item.id)}
                       >
                         Edit
                       </button>
                       <button
                         type="button"
-                        className="raw-delete-btn"
+                        className="homeexpense-delete-btn"
                         onClick={() => handleDelete(item.id)}
                       >
                         Delete
@@ -271,13 +276,13 @@ const HomeExpense = () => {
       </div>
 
       <footer className="homeexpense-footer">
-  <p>
-    Built by &ensp;
-    <a href="https://shayan-ul-haq-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
-      Shayan Ul Haq
-    </a>
-  </p>
-</footer>
+        <p>
+          Built by &ensp;
+          <a href="https://shayan-ul-haq-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
+            Shayan Ul Haq
+          </a>
+        </p>
+      </footer>
 
     </div>
 
