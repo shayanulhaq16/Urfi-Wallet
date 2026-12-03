@@ -167,7 +167,7 @@ const HomeExpense = () => {
         <span className="home-header-img">🏭</span>
       </Link>
 
-      <Link to="/restock-notes" className="emoji-link" title="Important Notes">
+      <Link to="../restocknote" className="emoji-link" title="Important Notes">
         <span className="home-header-img">📝</span>
       </Link>
     </div>

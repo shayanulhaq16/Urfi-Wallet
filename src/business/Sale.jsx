@@ -201,34 +201,34 @@ function Sale() {
         <div className="sale-page">
 
             <div className="sale-header">
-  <div className="sale-header-top">
-    <h2>Sale</h2>
+                <div className="sale-header-top">
+                    <h2>Sale</h2>
 
-    <div className="sale-header-emojis">
-      <Link to={"../homeexpense"} className="emoji-link" title="Home Expense">
-        <span className="sale-header-img">🏠</span>
-      </Link>
+                    <div className="sale-header-emojis">
+                        <Link to={"../homeexpense"} className="emoji-link" title="Home Expense">
+                            <span className="sale-header-img">🏠</span>
+                        </Link>
 
-      <Link to="/restock-notes" className="emoji-link" title="Important Notes">
-        <span className="sale-header-img">📝</span>
-      </Link>
-    </div>
-  </div>
+                        <Link to="../restocknote" className="emoji-link" title="Important Notes">
+                            <span className="sale-header-img">📝</span>
+                        </Link>
+                    </div>
+                </div>
 
-  <div className="sale-header-actions">
-    <Link to={"/materials"} className="sale-nav-link">
-      Raw Materials →
-    </Link>
+                <div className="sale-header-actions">
+                    <Link to={"/materials"} className="sale-nav-link">
+                        Raw Materials →
+                    </Link>
 
-    <button
-      type="button"
-      className="sale-pdf-btn"
-      title="Download Purchase PDF"
-    >
-      <span>↓</span> PDF
-    </button>
-  </div>
-</div>
+                    <button
+                        type="button"
+                        className="sale-pdf-btn"
+                        title="Download Purchase PDF"
+                    >
+                        <span>↓</span> PDF
+                    </button>
+                </div>
+            </div>
 
             {/* <div className="sale-header">
                 <h2>Sale</h2>
