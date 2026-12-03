@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import "./restockNotes.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import supabase from "../credentials";
 
 function RestockNotes() {
@@ -8,6 +8,8 @@ function RestockNotes() {
 
     const [text, setText] = useState("");
     const [priority, setPriority] = useState("High");
+
+    const [flag, setFlag] = useState(true);
 
     const addPoint = async () => {
 
@@ -18,22 +20,45 @@ function RestockNotes() {
         try {
 
 
-            const { data, error } = await supabase
+            const { error } = await supabase
                 .from('restock_notes')
-                .insert({note_text: text, priority: priority})
-                .select()
+                .insert({ note_text: text, priority: priority })
 
-            if(error){
+            if (error) {
                 console.log(error.message);
-                
+                return
             }
+            setText("")
+            setFlag(!flag);
         } catch (err) {
             console.error('Insert failed:', err?.message || err);
         }
     }
 
+    const [allPoints, setAllPoints] = useState([]);
 
+    const gettingData = async () => {
+        try {
 
+            const { data, error } = await supabase
+                .from('restock_notes')
+                .select()
+
+            if (error) {
+                console.error(error.message);
+            } else {
+                setAllPoints(data)
+            }
+
+        } catch (error) {
+            console.error('Insert failed:', error?.message || error);
+
+        }
+    }
+
+    useEffect(() => {
+        gettingData()
+    }, [flag])
 
 
     return (
@@ -93,39 +118,28 @@ function RestockNotes() {
             {/* Notes List */}
             <div className="note-list-wrapper">
                 <ul className="note-list">
-                    <li className="note-item">
-                        <div className="note-item-content">
-                            <span className="note-badge note-badge-urgent">Urgent</span>
-                            <p className="note-text">
-                                Bottles khatam ho gayi hain — wholesale market se leni hain.
-                            </p>
-                        </div>
-                        <div className="note-action-btns">
-                            <button type="button" className="note-edit-btn">
-                                Edit
-                            </button>
-                            <button type="button" className="note-delete-btn">
-                                Delete
-                            </button>
-                        </div>
-                    </li>
+                    {allPoints.map(item => {
+                        return (
 
-                    <li className="note-item">
-                        <div className="note-item-content">
-                            <span className="note-badge note-badge-normal">Normal</span>
-                            <p className="note-text">
-                                Polish labels print karwane hain.
-                            </p>
-                        </div>
-                        <div className="note-action-btns">
-                            <button type="button" className="note-edit-btn">
-                                Edit
-                            </button>
-                            <button type="button" className="note-delete-btn">
-                                Delete
-                            </button>
-                        </div>
-                    </li>
+                            <li key={item.id} className="note-item">
+                                <div className="note-item-content">
+                                    <span className={`note-badge note-badge-${item.priority === "High" ? "urgent" : "normal"}`}>{item.priority}</span>
+                                    <p className="note-text">
+                                        {item.text}
+                                    </p>
+                                </div>
+                                <div className="note-action-btns">
+                                    <button type="button" className="note-edit-btn">
+                                        Edit
+                                    </button>
+                                    <button type="button" className="note-delete-btn">
+                                        Delete
+                                    </button>
+                                </div>
+                            </li>
+                        )
+                    })}
+
                 </ul>
             </div>
 
