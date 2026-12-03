@@ -1,8 +1,11 @@
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import supabase from "../credentials";
 import "./HomeExpense.css";
+
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
 
 const HomeExpense = () => {
 
@@ -146,6 +149,37 @@ const HomeExpense = () => {
 
   }
 
+  const downloadPDF = () => {
+
+    if(!confirm("Download Home Expense Report")){
+            return;
+        }
+    const doc = new jsPDF();
+
+    doc.text("Home Expense Report", 14, 15);
+
+    autoTable(doc, {
+      startY: 25,
+      head: [[
+        "Date",
+        "Products",
+        "Quantity",
+        "Price"
+      ]],
+      body: allExpense.map((item) => [
+        item.created_at
+          ? new Date(item.created_at).toLocaleDateString("en-GB")
+          : "",
+        item.products,
+        item.quantity,
+        item.price
+      ]),
+      styles: { fontSize: 8 },
+      theme: "grid"
+    });
+
+    doc.save("Home-Expense-Report.pdf");
+  };
 
   useEffect(() => {
     gettingData()
@@ -175,6 +209,7 @@ const HomeExpense = () => {
 
         <div className="raw-header-actions">
           <button type="button" className="raw-pdf-btn">
+          <button type="button" className="raw-pdf-btn" onClick={downloadPDF}>
             ↓ PDF
           </button>
         </div>
