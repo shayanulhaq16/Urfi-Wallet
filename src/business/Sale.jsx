@@ -3,6 +3,9 @@ import { useEffect, useState } from "react";
 import "./sale.css";
 import supabase from "../credentials";
 
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
+
 function Sale() {
 
     const navigate = useNavigate()
@@ -179,6 +182,51 @@ function Sale() {
 
     }
 
+
+    const downloadPDF = () => {
+
+        if(!confirm("Download SALE Report")){
+            return;
+        }
+
+        const doc = new jsPDF();
+
+        doc.text("Sales Report", 14, 15);
+
+        autoTable(doc, {
+            startY: 25,
+            head: [[
+                "Date",
+                "Customer",
+                "Product",
+                "Quantity",
+                "Price",
+                "Previous Balance",
+                "Total",
+                "Received",
+                "Remaining"
+            ]],
+            body: allSale.map((item) => [
+                item.created_at
+                    ? new Date(item.created_at).toLocaleDateString("en-GB")
+                    : "",
+                item.customer_name,
+                item.product_name,
+                item.quantity,
+                item.current_price,
+                item.previous_balance,
+                Number(item.current_price) + Number(item.previous_balance),
+                item.received_amount,
+                (Number(item.current_price) + Number(item.previous_balance)) -
+                Number(item.received_amount)
+            ]),
+            styles: { fontSize: 7 },
+            theme: "grid"
+        });
+
+        doc.save("Sales-Report.pdf");
+    };
+
     useEffect(() => {
         checkUser()
     }, [])
@@ -228,33 +276,12 @@ function Sale() {
                         type="button"
                         className="sale-pdf-btn"
                         title="Download Purchase PDF"
+                        onClick={downloadPDF}
                     >
                         <span>↓</span> PDF
                     </button>
                 </div>
             </div>
-
-            {/* <div className="sale-header">
-                <h2>Sale</h2>
-
-                <Link to={"../homeexpense"} className="emoji-link">
-                    <span className="sale-header-img">🏠</span>
-                </Link>
-
-                <div className="sale-header-actions">
-                    <Link to={"/materials"} className="sale-nav-link">
-                        Raw Materials →
-                    </Link>
-
-                    <button
-                        type="button"
-                        className="sale-pdf-btn"
-                        title="Download Purchase PDF"
-                    >
-                        <span>↓</span> PDF
-                    </button>
-                </div>
-            </div> */}
 
             <form className="sale-form">
                 <label>

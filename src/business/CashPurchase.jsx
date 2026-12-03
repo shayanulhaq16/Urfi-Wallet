@@ -2,7 +2,8 @@
 import { Link, useNavigate } from "react-router";
 import "./CashPurchase.css";
 import supabase from "../credentials";
-
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
 import { useEffect, useState } from "react";
 
 function CashPurchase() {
@@ -167,6 +168,39 @@ function CashPurchase() {
 
     }
 
+    const downloadPDF = () => {
+
+        if(!confirm("Download SALE Report")){
+            return;
+        }
+
+    const doc = new jsPDF();
+
+    doc.text("Cash Purchase Report", 14, 15);
+
+    autoTable(doc, {
+        startY: 25,
+        head: [[
+            "Date",
+            "Product",
+            "Quantity",
+            "Price"
+        ]],
+        body: allCashPurchase.map((item) => [
+            item.created_at
+                ? new Date(item.created_at).toLocaleDateString("en-GB")
+                : "",
+            item.products,
+            item.quantity,
+            item.price
+        ]),
+        styles: { fontSize: 8 },
+        theme: "grid"
+    });
+
+    doc.save("Cash-Purchase-Report.pdf");
+};
+
 
     useEffect(() => {
         gettingCashPurchase();
@@ -210,6 +244,7 @@ function CashPurchase() {
                         type="button"
                         className="cash-pdf-btn"
                         title="Download Purchase PDF"
+                        onClick={downloadPDF}
                     >
                         <span>↓</span> PDF
                     </button>
