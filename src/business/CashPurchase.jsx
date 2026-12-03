@@ -183,34 +183,38 @@ function CashPurchase() {
 
             {/* HEADER */}
             <div className="cash-header">
-  <div className="cash-header-top">
-    <h2>Cash Purchase</h2>
+                <div className="cash-header-top">
+                    <h2>Cash Purchase</h2>
 
-    <div className="cash-header-emojis">
-      <Link to="../homeexpense" className="emoji-link" title="Home Expense">
-        <span className="cash-header-img">🏠</span>
-      </Link>
+                    <div className="cash-header-emojis">
+                        <Link to="../homeexpense" className="emoji-link" title="Home Expense">
+                            <span className="cash-header-img">🏠</span>
+                        </Link>
 
-      <Link to="/restock-notes" className="emoji-link" title="Important Notes">
-        <span className="cash-header-img">📝</span>
-      </Link>
-    </div>
-  </div>
+                        <Link to="../restocknote" className="emoji-link" title="Important Notes">
+                            <span className="cash-header-img">📝</span>
+                        </Link>
+                    </div>
+                </div>
 
-  <div className="cash-header-action">
-    <Link to="/materials" className="cash-nav-link">
-      ← Raw Materials
-    </Link>
+                <div className="cash-header-action">
+                    <Link to={"/sale"} className="cash-nav-link">
+                        Sale →
+                    </Link>
 
-    <button
-      type="button"
-      className="cash-pdf-btn"
-      title="Download Purchase PDF"
-    >
-      <span>↓</span> PDF
-    </button>
-  </div>
-</div>
+                    <Link to="/materials" className="cash-nav-link">
+                        ← Raw Materials
+                    </Link>
+
+                    <button
+                        type="button"
+                        className="cash-pdf-btn"
+                        title="Download Purchase PDF"
+                    >
+                        <span>↓</span> PDF
+                    </button>
+                </div>
+            </div>
 
             {/* PURCHASE FORM */}
             <form className="cash-form">
@@ -274,8 +278,15 @@ function CashPurchase() {
 
                     <tbody>
                         {allCashPurchase.map((item) => (
-                            <tr key={item.id}>
-                                <td data-label="Product">{item.products}</td>
+                            <tr key={item.id} className="sale-row">
+                                <td data-label="Product">
+                                    <span className="cash-row-date">
+                                        {item.created_at
+                                            &&
+                                            new Date(item.created_at).toLocaleDateString("en-GB")
+                                        }
+                                    </span>
+                                    {item.products}</td>
                                 <td data-label="Quantity">{item.quantity}</td>
                                 <td data-label="Price">{item.price}</td>
                                 <td data-label="Actions">

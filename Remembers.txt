@@ -3,8 +3,9 @@
 2)Pages => login
 
 date bhi add kerni ha
-eik page bana ha jis me zarori chezein likhi jaye jese washar khatm ho gaye waghera $$
-
+login restriction
+pdf ki functionality
+note page per voice lagana
 spinners add kernay ha
 sweetalert add kerna ha
 

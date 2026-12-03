@@ -323,6 +323,88 @@
 
 /* ===== RESPONSIVE ===== */
 
+/* ===== NOTES HEADER ===== */
+
+.note-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.note-header-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.note-header h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: 30px;
+  font-weight: 750;
+  color: #fff;
+  margin: 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #293b30;
+  position: relative;
+}
+
+.note-header h2::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 200px;
+  height: 3px;
+  background: #16a36a;
+  border-radius: 10px;
+}
+
+.note-header-emojis {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.note-header-img {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.note-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.note-pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: #1d3427;
+  color: #5ce0a0;
+  border: 1px solid #365541;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.note-pdf-btn:hover {
+  background: #15945e;
+  color: #ffffff;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
 @media (max-width: 650px) {
   .note-page {
     margin: 0;
@@ -331,15 +413,20 @@
   }
 
   .note-header {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
     margin-bottom: 20px;
   }
 
+  .note-header-top {
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
   .note-header h2 {
-    order: 1;
-    flex: 1 1 calc(100% - 45px);
     font-size: 24px;
     padding-bottom: 14px;
   }
@@ -348,20 +435,26 @@
     width: 188px;
   }
 
-  .note-header > .emoji-link {
-    order: 2;
+  .note-header-emojis {
+    gap: 8px;
+    flex-shrink: 0;
   }
 
   .note-header-actions {
-    order: 3;
     width: 100%;
     justify-content: flex-end;
     gap: 6px;
   }
 
-  .note-nav-link {
-    padding: 8px 11px;
+  .note-pdf-btn {
+    padding: 9px 12px;
     font-size: 11px;
+    line-height: 1.3;
+    white-space: nowrap;
+    min-height: 36px;
+    margin-top: 0;
+    box-sizing: border-box;
+    border-radius: 7px;
   }
 
   .note-form {
