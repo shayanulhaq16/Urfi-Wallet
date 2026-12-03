@@ -1,3 +1,4 @@
+
 /* ===== HOME EXPENSES PAGE ===== */
 
 .homeexpense-page {
@@ -216,12 +217,12 @@
   border-bottom: none;
 }
 
-/* ===== ROW DATE CORNER (DESKTOP) ===== */
+/* ===== DATE POSITION ===== */
 
 .homeexpense-table td.home-product-cell {
   position: relative;
-  padding-top: 20px;
-  padding-right: 76px;
+  padding-top: 22px;
+  padding-right: 14px;
 }
 
 .home-row-date {
@@ -233,18 +234,22 @@
   color: #8ea395;
   white-space: nowrap;
   pointer-events: none;
+  z-index: 2;
 }
 
 /* ===== TABLE ACTION BUTTONS ===== */
 
-.homeexpense-action-btns {
+.homeexpense-action-btns,
+.raw-action-btns {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
 .homeexpense-edit-btn,
-.homeexpense-delete-btn {
+.homeexpense-delete-btn,
+.raw-edit-btn,
+.raw-delete-btn {
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 12px;
@@ -253,25 +258,29 @@
   transition: 0.2s ease;
 }
 
-.homeexpense-edit-btn {
+.homeexpense-edit-btn,
+.raw-edit-btn {
   background: #1d3427;
   color: #5ce0a0;
   border: 1px solid #365541;
 }
 
-.homeexpense-edit-btn:hover {
+.homeexpense-edit-btn:hover,
+.raw-edit-btn:hover {
   background: #15945e;
   color: #ffffff;
   border-color: #20b879;
 }
 
-.homeexpense-delete-btn {
+.homeexpense-delete-btn,
+.raw-delete-btn {
   background: #2a1618;
   color: #ff7b88;
   border: 1px solid #5c282d;
 }
 
-.homeexpense-delete-btn:hover {
+.homeexpense-delete-btn:hover,
+.raw-delete-btn:hover {
   background: #c93b4b;
   color: #ffffff;
   border-color: #e05262;
@@ -307,6 +316,7 @@
 /* ===== MOBILE RESPONSIVE ===== */
 
 @media (max-width: 650px) {
+
   .homeexpense-page {
     margin: 0;
     border-radius: 0;
@@ -405,6 +415,16 @@
     margin-bottom: 16px;
   }
 
+  .homeexpense-table tbody tr .home-row-date {
+    position: absolute;
+    top: 7px;
+    right: 12px;
+    left: auto;
+    font-size: 10px;
+    line-height: 1;
+    color: #8ea395;
+  }
+
   .homeexpense-table tbody td {
     display: flex;
     justify-content: space-between;
@@ -413,11 +433,6 @@
     box-sizing: border-box;
     padding: 12px 0;
     border-bottom: 1px solid #365541 !important;
-  }
-
-  .homeexpense-table tbody td.home-product-cell {
-    padding-top: 12px;
-    padding-right: 0;
   }
 
   .homeexpense-table tbody td::before {
@@ -430,72 +445,181 @@
     border-bottom: none !important;
   }
 
+  .homeexpense-table td.home-product-cell {
+    position: relative;
+    padding-top: 12px;
+    padding-right: 0;
+  }
 }
 
-/* ===== RAW TABLE ACTION BUTTONS ===== */
 
-.raw-action-btns {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+/* ===== TABLE ===== */
+
+.homeexpense-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #2b4032;
+    border-radius: 12px;
+    -webkit-overflow-scrolling: touch;
 }
 
-.raw-edit-btn,
-.raw-delete-btn {
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s ease;
+.homeexpense-table {
+    width: 100%;
+    min-width: 500px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #141e18;
 }
 
-.raw-edit-btn {
-  background: #1d3427;
-  color: #5ce0a0;
-  border: 1px solid #365541;
+.homeexpense-table th {
+    padding: 16px 14px;
+    background: #1d3427;
+    color: #5ce0a0;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid #365541;
 }
 
-.raw-edit-btn:hover {
-  background: #15945e;
-  color: #ffffff;
-  border-color: #20b879;
+.homeexpense-table td {
+    padding: 16px 14px;
+    color: #d8e2db;
+    font-size: 13px;
+    white-space: nowrap;
+    border-bottom: 1px solid #28382d;
 }
 
-.raw-delete-btn {
-  background: #2a1618;
-  color: #ff7b88;
-  border: 1px solid #5c282d;
+.homeexpense-table tbody tr:hover {
+    background: #1c3024;
 }
 
-.raw-delete-btn:hover {
-  background: #c93b4b;
-  color: #ffffff;
-  border-color: #e05262;
-}
-/* ===== FOOTER ===== */
-
-.homeexpense-footer {
-  margin-top: 15px;
-  padding-top: 18px;
-  border-top: 1px solid #293b30;
-  text-align: center;
-  font-size: 13px;
-  color: #78877c;
+.homeexpense-table tbody tr:last-child td {
+    border-bottom: none;
 }
 
-.homeexpense-footer p {
-  margin: 0;
+/* ===== ROW & DATE POSITION ===== */
+
+.homeexpense-table tbody tr.home-row {
+    position: relative;
 }
 
-.homeexpense-footer a {
-  color: #5ce0a0;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 0.2s ease;
+.homeexpense-table tbody tr.home-row .home-row-date {
+    position: absolute;
+    top: 4px;
+    right: 10px;
+    font-size: 10px;
+    line-height: 1;
+    color: #8ea395;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 2;
 }
 
-.homeexpense-footer a:hover {
-  color: #20b879;
-  text-decoration: underline;
+/* ===== PRODUCT ===== */
+
+.home-product-box {
+    display: flex;
+    align-items: center;
+}
+
+.home-product-val {
+    color: #d8e2db;
+}
+
+/* ===== ACTION BUTTONS ===== */
+
+.homeexpense-action-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media (max-width: 650px) {
+
+    .homeexpense-table-wrapper {
+        border: none;
+        overflow: visible;
+    }
+
+    .homeexpense-table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        background: transparent;
+    }
+
+    .homeexpense-table thead {
+        display: none;
+    }
+
+    .homeexpense-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .homeexpense-table tbody tr {
+        position: relative;
+        display: block;
+        padding: 10px 15px;
+        background: #141e18;
+        border: 1px solid #2b4032;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* DATE */
+    .homeexpense-table tbody tr.home-row .home-row-date {
+        position: absolute;
+        top: 7px;
+        right: 12px;
+        font-size: 10px;
+        line-height: 1;
+        color: #8ea395;
+    }
+
+    /* TABLE CELLS */
+    .homeexpense-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 0;
+        font-size: 13px;
+        white-space: normal;
+        text-align: right;
+        border-bottom: 1px solid #28382d;
+    }
+
+    .homeexpense-table tbody td::before {
+        content: attr(data-label);
+        color: #5ce0a0;
+        font-weight: 700;
+        text-align: left;
+        flex: 1;
+    }
+
+    .homeexpense-table tbody tr:last-child td {
+        border-bottom: 1px solid #28382d;
+    }
+
+    .homeexpense-table tbody tr td:last-child {
+        border-bottom: none;
+    }
+
+    .home-product-box {
+        justify-content: flex-end;
+        max-width: 65%;
+    }
+
+    .home-product-val {
+        overflow-wrap: anywhere;
+    }
+
 }
