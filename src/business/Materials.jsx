@@ -2,7 +2,8 @@ import { Link, useNavigate } from "react-router";
 import "./materials.css";
 import supabase from "../credentials";
 import { useEffect, useState } from "react";
-import HomeExpense from "../home/HomeExpense";
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
 
 
 function Materials() {
@@ -180,6 +181,52 @@ function Materials() {
 
   }
 
+  const downloadPDF = () => {
+
+    if(!confirm("Download SALE Report")){
+            return;
+        }
+
+    const doc = new jsPDF();
+
+    doc.text("Raw Materials Report", 14, 15);
+
+    autoTable(doc, {
+        startY: 25,
+        head: [[
+            "Date",
+            "Supplier",
+            "Material",
+            "Quantity",
+            "Price",
+            "Previous",
+            "Total",
+            "Paid",
+            "Remaining"
+        ]],
+        body: allMaterials.map((item) => [
+            item.created_at
+                ? new Date(item.created_at).toLocaleDateString("en-GB")
+                : "",
+            item.supplier,
+            item.material,
+            item.quantity,
+            item.current_balance,
+            item.previous_balance,
+            Number(item.current_balance || 0) + Number(item.previous_balance || 0),
+            item.paid_amount,
+            (Number(item.current_balance || 0) + Number(item.previous_balance || 0)) -
+                Number(item.paid_amount || 0)
+        ]),
+        styles: { fontSize: 7 },
+        theme: "grid"
+    });
+
+    doc.save("Raw-Materials-Report.pdf");
+};
+
+  
+
   useEffect(() => {
     gettingMaterialData()
 
@@ -231,6 +278,7 @@ function Materials() {
             type="button"
             className="raw-pdf-btn"
             title="Download Purchase PDF"
+            onClick={downloadPDF}
           >
             <span>↓</span> PDF
           </button>
