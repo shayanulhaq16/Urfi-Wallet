@@ -1,35 +1,69 @@
 import { Link } from "react-router";
 import "./restockNotes.css";
+import { useState } from "react";
+import supabase from "../credentials";
 
 function RestockNotes() {
+
+
+    const [text, setText] = useState("");
+    const [priority, setPriority] = useState("High");
+
+    const addPoint = async () => {
+
+        if (!text) {
+            return
+        }
+
+        try {
+
+
+            const { data, error } = await supabase
+                .from('restock_notes')
+                .insert({note_text: text, priority: priority})
+                .select()
+
+            if(error){
+                console.log(error.message);
+                
+            }
+        } catch (err) {
+            console.error('Insert failed:', err?.message || err);
+        }
+    }
+
+
+
+
+
     return (
         <div className="note-page">
             {/* Header */}
             <div className="note-header">
-  <div className="note-header-top">
-    <h2>Important Notes</h2>
+                <div className="note-header-top">
+                    <h2>Important Notes</h2>
 
-    <div className="note-header-emojis">
-      <Link to={"../homeexpense"} className="emoji-link" title="Home Expense">
-        <span className="note-header-img">🏠</span>
-      </Link>
+                    <div className="note-header-emojis">
+                        <Link to={"../homeexpense"} className="emoji-link" title="Home Expense">
+                            <span className="note-header-img">🏠</span>
+                        </Link>
 
-      <Link to="../sale" className="emoji-link" title="Sale">
-        <span className="note-header-img">🏭</span>
-      </Link>
-    </div>
-  </div>
+                        <Link to="../sale" className="emoji-link" title="Sale">
+                            <span className="note-header-img">🏭</span>
+                        </Link>
+                    </div>
+                </div>
 
-  <div className="note-header-actions">
-    <button
-      type="button"
-      className="note-pdf-btn"
-      title="Download Purchase PDF"
-    >
-      <span>↓</span> PDF
-    </button>
-  </div>
-</div>
+                <div className="note-header-actions">
+                    <button
+                        type="button"
+                        className="note-pdf-btn"
+                        title="Download Purchase PDF"
+                    >
+                        <span>↓</span> PDF
+                    </button>
+                </div>
+            </div>
 
             {/* Add Note Form */}
             <form className="note-form">
@@ -38,18 +72,20 @@ function RestockNotes() {
                     <input
                         type="text"
                         placeholder="e.g. Bottles khatam ho gayi hain, labels lane hain..."
+                        value={text}
+                        onChange={e => setText(e.target.value)}
                     />
                 </label>
 
                 <label className="note-field-priority">
                     Priority
-                    <select defaultValue="High">
+                    <select value={priority} onChange={e => setPriority(e.target.value)}>
                         <option value="High">High (Urgent)</option>
                         <option value="Normal">Normal</option>
                     </select>
                 </label>
 
-                <button type="button" className="note-add-btn">
+                <button type="button" className="note-add-btn" onClick={addPoint}>
                     Save Note
                 </button>
             </form>
