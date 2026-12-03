@@ -183,7 +183,7 @@ function Materials() {
 
   const downloadPDF = () => {
 
-    if(!confirm("Download SALE Report")){
+    if(!confirm("Download Raw Material Report")){
             return;
         }
 
