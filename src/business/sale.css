@@ -573,3 +573,30 @@
     border-radius: 7px;
   }
 }
+
+.sale-row {
+  position: relative;
+}
+
+.sale-row-date {
+  position: absolute;
+  top: 4px;
+  right: 10px;
+  font-size: 10px;
+  line-height: 1;
+  color: #8ea395;
+  pointer-events: none;
+}
+
+@media (max-width: 650px) {
+  .sale-table tbody tr.sale-row {
+    position: relative;
+    padding-top: 22px;
+  }
+
+  .sale-row-date {
+    top: 7px;
+    right: 12px;
+    font-size: 10px;
+  }
+}
