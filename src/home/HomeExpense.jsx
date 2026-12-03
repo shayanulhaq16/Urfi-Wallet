@@ -158,27 +158,27 @@ const HomeExpense = () => {
 
       {/* HEADER */}
 
-      <div className="homeexpense-header">
-        <div className="homeexpense-header-top">
-          <h2>Home Expenses</h2>
+      <div className="raw-header">
+  <div className="raw-header-top">
+    <h2>Home Expenses</h2>
 
-          <div className="homeexpense-header-emojis">
-            <Link to="../sale" className="emoji-link" title="Sale">
-              <span className="home-header-img">🏭</span>
-            </Link>
+    <div className="raw-header-emojis">
+      <Link to="../sale" className="emoji-link" title="Sale">
+        <span className="home-header-img">🏭</span>
+      </Link>
 
-            <Link to="/restock-notes" className="emoji-link" title="Important Notes">
-              <span className="home-header-img">📝</span>
-            </Link>
-          </div>
-        </div>
+      <Link to="../restocknote" className="emoji-link" title="Important Notes">
+        <span className="home-header-img">📝</span>
+      </Link>
+    </div>
+  </div>
 
-        <div className="homeexpense-header-actions">
-          <button type="button" className="homeexpense-pdf-btn">
-            ↓ PDF
-          </button>
-        </div>
-      </div>
+  <div className="raw-header-actions">
+    <button type="button" className="raw-pdf-btn">
+      ↓ PDF
+    </button>
+  </div>
+</div>
 
       {/* EXPENSE FORM */}
 

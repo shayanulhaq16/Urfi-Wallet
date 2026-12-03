@@ -201,34 +201,38 @@ function Sale() {
         <div className="sale-page">
 
             <div className="sale-header">
-  <div className="sale-header-top">
-    <h2>Sale</h2>
+                <div className="sale-header-top">
+                    <h2>Sale</h2>
 
-    <div className="sale-header-emojis">
-      <Link to={"../homeexpense"} className="emoji-link" title="Home Expense">
-        <span className="sale-header-img">🏠</span>
-      </Link>
+                    <div className="sale-header-emojis">
+                        <Link to={"../homeexpense"} className="emoji-link" title="Home Expense">
+                            <span className="sale-header-img">🏠</span>
+                        </Link>
 
-      <Link to="/restock-notes" className="emoji-link" title="Important Notes">
-        <span className="sale-header-img">📝</span>
-      </Link>
-    </div>
-  </div>
+                        <Link to="../restocknote" className="emoji-link" title="Important Notes">
+                            <span className="sale-header-img">📝</span>
+                        </Link>
+                    </div>
+                </div>
 
-  <div className="sale-header-actions">
-    <Link to={"/materials"} className="sale-nav-link">
-      Raw Materials →
-    </Link>
+                <div className="sale-header-actions">
+                    <Link to={"/materials"} className="sale-nav-link">
+                        Raw Materials →
+                    </Link>
 
-    <button
-      type="button"
-      className="sale-pdf-btn"
-      title="Download Purchase PDF"
-    >
-      <span>↓</span> PDF
-    </button>
-  </div>
-</div>
+                    <Link to="/cashpurchase" className="sale-nav-link">
+                        Cash Purchase →
+                    </Link>
+
+                    <button
+                        type="button"
+                        className="sale-pdf-btn"
+                        title="Download Purchase PDF"
+                    >
+                        <span>↓</span> PDF
+                    </button>
+                </div>
+            </div>
 
             {/* <div className="sale-header">
                 <h2>Sale</h2>
@@ -354,8 +358,16 @@ function Sale() {
                     <tbody>
                         {allSale.map((item) => {
                             return (
-                                <tr key={item.id}>
-                                    <td data-label="Customer">{item.customer_name}</td>
+                                <tr key={item.id} className="sale-row">
+                                    <td data-label="Customer">
+                                        <span className="sale-row-date">
+                                            {item.created_at
+                                                &&
+                                                new Date(item.created_at).toLocaleDateString("en-GB")
+                                            }
+                                        </span>
+                                        {item.customer_name}
+                                    </td>
                                     <td data-label="Product">{item.product_name}</td>
                                     <td data-label="Quantity">{item.quantity}</td>
                                     <td data-label="Price">{item.current_price}</td>
