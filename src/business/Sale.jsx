@@ -170,7 +170,7 @@ function Sale() {
 
     const downloadPDF = () => {
 
-        if(!confirm("Download SALE Report")){
+        if (!confirm("Download SALE Report")) {
             return;
         }
 
@@ -212,7 +212,7 @@ function Sale() {
         doc.save("Sales-Report.pdf");
     };
 
-    
+
 
 
 
@@ -418,10 +418,22 @@ function Sale() {
             <footer className="sale-footer">
                 <p>
                     Built by &ensp;
-                    <a href="https://shayan-ul-haq-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
+                    <a
+                        href="https://shayan-ul-haq-portfolio.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         Shayan Ul Haq
                     </a>
                 </p>
+
+                <button
+                    type="button"
+                    className="sale-logout-btn"
+                    // onClick={handleLogout}
+                >
+                    Logout
+                </button>
             </footer>
 
         </div>
