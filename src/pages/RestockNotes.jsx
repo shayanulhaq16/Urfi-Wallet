@@ -11,6 +11,8 @@ function RestockNotes() {
 
     const [flag, setFlag] = useState(true);
 
+    const [editId, setEditId] = useState(undefined);
+
     const addPoint = async () => {
 
         if (!text) {
@@ -19,17 +21,34 @@ function RestockNotes() {
 
         try {
 
+            if (!editId) {
 
-            const { error } = await supabase
-                .from('restock_notes')
-                .insert({ note_text: text, priority: priority })
+                const { error } = await supabase
+                    .from('restock_notes')
+                    .insert({ note_text: text, priority: priority })
 
-            if (error) {
-                console.log(error.message);
-                return
+                if (error) {
+                    console.log(error.message);
+                    return
+                }
+                setText("")
+                setFlag(!flag);
+
+            } else {
+                const { error } = await supabase
+                    .from('restock_notes')
+                    .update({ note_text: text, priority: priority })
+                    .eq('id', editId)
+
+                if (error) {
+                    console.log(error.message);
+                    return
+                }
+                setText("")
+                setFlag(!flag);
+                setEditId(undefined)
+
             }
-            setText("")
-            setFlag(!flag);
         } catch (err) {
             console.error('Insert failed:', err?.message || err);
         }
@@ -43,6 +62,7 @@ function RestockNotes() {
             const { data, error } = await supabase
                 .from('restock_notes')
                 .select()
+                 .order('id', { ascending: false })
 
             if (error) {
                 console.error(error.message);
@@ -67,9 +87,35 @@ function RestockNotes() {
             .delete()
             .eq('id', id)
 
-            setFlag(!flag)
+        setFlag(!flag)
 
         try {
+
+        } catch (error) {
+            console.error('Insert failed:', error?.message || error);
+
+        }
+
+    }
+
+    const editPoint = async (id) => {
+
+        try {
+
+            const { data, error } = await supabase
+                .from('restock_notes')
+                .select()
+                .eq("id", id)
+
+            if (error) {
+                console.log(error.message);
+
+            } else {
+
+                setText(data[0].note_text)
+                setPriority(data[0].priority)
+                setEditId(id)
+            }
 
         } catch (error) {
             console.error('Insert failed:', error?.message || error);
@@ -133,7 +179,12 @@ function RestockNotes() {
                 </label>
 
                 <button type="button" className="note-add-btn" onClick={addPoint}>
-                    Save Note
+                    {editId
+                    ?
+                    "Update Note"
+                    :
+                    "Save Note"
+                }
                 </button>
             </form>
 
@@ -151,10 +202,10 @@ function RestockNotes() {
                                     </p>
                                 </div>
                                 <div className="note-action-btns">
-                                    <button type="button" className="note-edit-btn">
+                                    <button type="button" className="note-edit-btn" onClick={() => { editPoint(item.id) }}>
                                         Edit
                                     </button>
-                                    <button type="button" className="note-delete-btn" onClick={()=>{deletePoint(item.id)}}>
+                                    <button type="button" className="note-delete-btn" onClick={() => { deletePoint(item.id) }}>
                                         Delete
                                     </button>
                                 </div>
