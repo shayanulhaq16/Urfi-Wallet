@@ -4,6 +4,7 @@ import Materials from "./business/Materials";
 import Login from "./pages/Login"
 import CashPurchase from "./business/CashPurchase";
 import HomeExpense from "./home/HomeExpense";
+import RestockNotes from "./pages/RestockNotes";
 
 function App() {
 
@@ -15,6 +16,7 @@ function App() {
         <Route path="/materials" element={<Materials />} />
         <Route path="/cashpurchase" element={<CashPurchase />} />
         <Route path="/homeexpense" element={<HomeExpense />} />
+        <Route path="/restocknote" element={<RestockNotes />} />
       </Routes>
     </BrowserRouter>
   )
