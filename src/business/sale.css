@@ -450,3 +450,72 @@
         flex-wrap: nowrap;
     }
 }
+
+/* ===== FOOTER ===== */
+
+.sale-footer {
+  margin-top: 15px;
+  padding-top: 18px;
+  border-top: 1px solid #293b30;
+  text-align: center;
+  font-size: 13px;
+  color: #78877c;
+}
+
+.sale-footer p {
+  margin: 0;
+}
+
+.sale-footer a {
+  color: #5ce0a0;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.sale-footer a:hover {
+  color: #20b879;
+  text-decoration: underline;
+}
+
+/* ===== TABLE ACTION BUTTONS ===== */
+
+.sale-action-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sale-edit-btn,
+.sale-delete-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.sale-edit-btn {
+  background: #1d3427;
+  color: #5ce0a0;
+  border: 1px solid #365541;
+}
+
+.sale-edit-btn:hover {
+  background: #15945e;
+  color: #ffffff;
+  border-color: #20b879;
+}
+
+.sale-delete-btn {
+  background: #2a1618;
+  color: #ff7b88;
+  border: 1px solid #5c282d;
+}
+
+.sale-delete-btn:hover {
+  background: #c93b4b;
+  color: #ffffff;
+  border-color: #e05262;
+}
