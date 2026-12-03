@@ -1,8 +1,11 @@
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import supabase from "../credentials";
 import "./HomeExpense.css";
+
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
 
 const HomeExpense = () => {
 
@@ -146,6 +149,37 @@ const HomeExpense = () => {
 
   }
 
+  const downloadPDF = () => {
+
+    if(!confirm("Download Home Expense Report")){
+            return;
+        }
+    const doc = new jsPDF();
+
+    doc.text("Home Expense Report", 14, 15);
+
+    autoTable(doc, {
+      startY: 25,
+      head: [[
+        "Date",
+        "Products",
+        "Quantity",
+        "Price"
+      ]],
+      body: allExpense.map((item) => [
+        item.created_at
+          ? new Date(item.created_at).toLocaleDateString("en-GB")
+          : "",
+        item.products,
+        item.quantity,
+        item.price
+      ]),
+      styles: { fontSize: 8 },
+      theme: "grid"
+    });
+
+    doc.save("Home-Expense-Report.pdf");
+  };
 
   useEffect(() => {
     gettingData()
@@ -159,26 +193,26 @@ const HomeExpense = () => {
       {/* HEADER */}
 
       <div className="raw-header">
-  <div className="raw-header-top">
-    <h2>Home Expenses</h2>
+        <div className="raw-header-top">
+          <h2>Home Expenses</h2>
 
-    <div className="raw-header-emojis">
-      <Link to="../sale" className="emoji-link" title="Sale">
-        <span className="home-header-img">🏭</span>
-      </Link>
+          <div className="raw-header-emojis">
+            <Link to="../sale" className="emoji-link" title="Sale">
+              <span className="home-header-img">🏭</span>
+            </Link>
 
-      <Link to="../restocknote" className="emoji-link" title="Important Notes">
-        <span className="home-header-img">📝</span>
-      </Link>
-    </div>
-  </div>
+            <Link to="../restocknote" className="emoji-link" title="Important Notes">
+              <span className="home-header-img">📝</span>
+            </Link>
+          </div>
+        </div>
 
-  <div className="raw-header-actions">
-    <button type="button" className="raw-pdf-btn">
-      ↓ PDF
-    </button>
-  </div>
-</div>
+        <div className="raw-header-actions">
+          <button type="button" className="raw-pdf-btn" onClick={downloadPDF}>
+            ↓ PDF
+          </button>
+        </div>
+      </div>
 
       {/* EXPENSE FORM */}
 
@@ -239,46 +273,46 @@ const HomeExpense = () => {
               return (
 
 
-<tr key={item.id} className="home-row">
+                <tr key={item.id} className="home-row">
 
-    <td data-label="Products">
-        <span className="home-row-date">
-            {item.created_at &&
-                new Date(item.created_at).toLocaleDateString("en-GB")}
-        </span>
+                  <td data-label="Products">
+                    <span className="home-row-date">
+                      {item.created_at &&
+                        new Date(item.created_at).toLocaleDateString("en-GB")}
+                    </span>
 
-        <div className="home-product-box">
-            <span className="home-product-val">
-                {item.products}
-            </span>
-        </div>
-    </td>
+                    <div className="home-product-box">
+                      <span className="home-product-val">
+                        {item.products}
+                      </span>
+                    </div>
+                  </td>
 
-    <td data-label="Quantity">{item.quantity}</td>
+                  <td data-label="Quantity">{item.quantity}</td>
 
-    <td data-label="Price">{item.price}</td>
+                  <td data-label="Price">{item.price}</td>
 
-    <td data-label="Actions">
-        <div className="homeexpense-action-btns">
-            <button
-                type="button"
-                className="homeexpense-edit-btn"
-                onClick={() => handleEdit(item.id)}
-            >
-                Edit
-            </button>
+                  <td data-label="Actions">
+                    <div className="homeexpense-action-btns">
+                      <button
+                        type="button"
+                        className="homeexpense-edit-btn"
+                        onClick={() => handleEdit(item.id)}
+                      >
+                        Edit
+                      </button>
 
-            <button
-                type="button"
-                className="homeexpense-delete-btn"
-                onClick={() => handleDelete(item.id)}
-            >
-                Delete
-            </button>
-        </div>
-    </td>
+                      <button
+                        type="button"
+                        className="homeexpense-delete-btn"
+                        onClick={() => handleDelete(item.id)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
 
-</tr>
+                </tr>
 
 
 
