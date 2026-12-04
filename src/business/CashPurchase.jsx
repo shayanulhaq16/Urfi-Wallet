@@ -155,36 +155,36 @@ function CashPurchase() {
 
     const downloadPDF = () => {
 
-        if(!confirm("Download SALE Report")){
+        if (!confirm("Download SALE Report")) {
             return;
         }
 
-    const doc = new jsPDF();
+        const doc = new jsPDF();
 
-    doc.text("Cash Purchase Report", 14, 15);
+        doc.text("Cash Purchase Report", 14, 15);
 
-    autoTable(doc, {
-        startY: 25,
-        head: [[
-            "Date",
-            "Product",
-            "Quantity",
-            "Price"
-        ]],
-        body: allCashPurchase.map((item) => [
-            item.created_at
-                ? new Date(item.created_at).toLocaleDateString("en-GB")
-                : "",
-            item.products,
-            item.quantity,
-            item.price
-        ]),
-        styles: { fontSize: 8 },
-        theme: "grid"
-    });
+        autoTable(doc, {
+            startY: 25,
+            head: [[
+                "Date",
+                "Product",
+                "Quantity",
+                "Price"
+            ]],
+            body: allCashPurchase.map((item) => [
+                item.created_at
+                    ? new Date(item.created_at).toLocaleDateString("en-GB")
+                    : "",
+                item.products,
+                item.quantity,
+                item.price
+            ]),
+            styles: { fontSize: 8 },
+            theme: "grid"
+        });
 
-    doc.save("Cash-Purchase-Report.pdf");
-};
+        doc.save("Cash-Purchase-Report.pdf");
+    };
 
 
     useEffect(() => {
@@ -331,10 +331,22 @@ function CashPurchase() {
             <footer className="cash-footer">
                 <p>
                     Built by &ensp;
-                    <a href="https://shayan-ul-haq-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
+                    <a
+                        href="https://shayan-ul-haq-portfolio.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         Shayan Ul Haq
                     </a>
                 </p>
+
+                <button
+                    type="button"
+                    className="cash-logout-btn"
+                    // onClick={handleLogout}
+                >
+                    Logout
+                </button>
             </footer>
         </div>
 

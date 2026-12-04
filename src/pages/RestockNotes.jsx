@@ -130,7 +130,7 @@ function RestockNotes() {
 
     const downloadPDF = () => {
 
-         if(!confirm("Download Notes Report")){
+        if (!confirm("Download Notes Report")) {
             return;
         }
 
@@ -289,6 +289,14 @@ function RestockNotes() {
                         Shayan Ul Haq
                     </a>
                 </p>
+
+                <button
+                    type="button"
+                    className="note-logout-btn"
+                // onClick={handleLogout}
+                >
+                    Logout
+                </button>
             </footer>
         </div>
     );

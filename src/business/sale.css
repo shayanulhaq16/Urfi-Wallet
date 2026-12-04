@@ -292,10 +292,13 @@
 /* ===== FOOTER ===== */
 
 .sale-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-top: 15px;
   padding-top: 18px;
   border-top: 1px solid #293b30;
-  text-align: center;
   font-size: 13px;
   color: #78877c;
 }
@@ -314,6 +317,25 @@
 .sale-footer a:hover {
   color: #20b879;
   text-decoration: underline;
+}
+
+.sale-logout-btn {
+  padding: 6px 12px;
+  background: #2a1618;
+  color: #ff7b88;
+  border: 1px solid #5c282d;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.sale-logout-btn:hover {
+  background: #c93b4b;
+  color: #ffffff;
+  border-color: #e05262;
 }
 
 /* ===== RESPONSIVE ===== */
@@ -598,5 +620,11 @@
     top: 7px;
     right: 12px;
     font-size: 10px;
+  }
+
+  .sale-footer {
+    align-items: center;
+    text-align: center;
+    gap: 10px;
   }
 }

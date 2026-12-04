@@ -429,13 +429,25 @@ function Materials() {
       </div>
 
       <footer className="material-footer">
-        <p>
-          Built by &ensp;
-          <a href="https://shayan-ul-haq-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
-            Shayan Ul Haq
-          </a>
-        </p>
-      </footer>
+  <p>
+    Built by &ensp;
+    <a
+      href="https://shayan-ul-haq-portfolio.vercel.app/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Shayan Ul Haq
+    </a>
+  </p>
+
+  <button
+    type="button"
+    className="material-logout-btn"
+    // onClick={handleLogout}
+  >
+    Logout
+  </button>
+</footer>
 
     </div>
   );
