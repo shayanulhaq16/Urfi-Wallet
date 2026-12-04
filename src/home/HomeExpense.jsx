@@ -338,7 +338,7 @@ const HomeExpense = () => {
         <button
           type="button"
           className="homeexpense-logout-btn"
-          // onClick={handleLogout}
+        // onClick={handleLogout}
         >
           Logout
         </button>
