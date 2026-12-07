@@ -181,6 +181,14 @@ const HomeExpense = () => {
     doc.save("Home-Expense-Report.pdf");
   };
 
+  const handleLogout = async () => {
+    const { error } = await supabase.auth.signOut()
+    if (error) {
+      console.log(error);
+    }
+
+  }
+
   useEffect(() => {
     gettingData()
   }, [flag])
@@ -216,139 +224,139 @@ const HomeExpense = () => {
             ↓ PDF
           </button>
         </div>
-</div>
-        {/* EXPENSE FORM */}
+      </div>
+      {/* EXPENSE FORM */}
 
-        <form className="homeexpense-form">
+      <form className="homeexpense-form">
 
-          <label>
-            Products
-            <input
-              type="text"
-              placeholder="e.g. Sugar, Milk, Oil"
-              value={products}
-              onChange={(e) => setProducts(e.target.value)}
-            />
-          </label>
+        <label>
+          Products
+          <input
+            type="text"
+            placeholder="e.g. Sugar, Milk, Oil"
+            value={products}
+            onChange={(e) => setProducts(e.target.value)}
+          />
+        </label>
 
-          <label>
-            Quantity
-            <input
-              type="text"
-              placeholder="e.g. 5 KG, 2 Bags"
-              value={quantity}
-              onChange={(e) => setQuantity(e.target.value)}
-            />
-          </label>
+        <label>
+          Quantity
+          <input
+            type="text"
+            placeholder="e.g. 5 KG, 2 Bags"
+            value={quantity}
+            onChange={(e) => setQuantity(e.target.value)}
+          />
+        </label>
 
-          <label>
-            Price
-            <input
-              type="number"
-              placeholder="0"
-              min="0"
-              value={price}
-              onChange={(e) => setPrice(e.target.value)}
-            />
-          </label>
+        <label>
+          Price
+          <input
+            type="number"
+            placeholder="0"
+            min="0"
+            value={price}
+            onChange={(e) => setPrice(e.target.value)}
+          />
+        </label>
 
-          <button type="button" className="homeexpense-add-btn" onClick={addData}>
-            {editId ? "Update Expense" : "Add Expense"}
-          </button>
+        <button type="button" className="homeexpense-add-btn" onClick={addData}>
+          {editId ? "Update Expense" : "Add Expense"}
+        </button>
 
-        </form>
+      </form>
 
-        {/* EXPENSE TABLE */}
+      {/* EXPENSE TABLE */}
 
-        <div className="homeexpense-table-wrapper">
-          <table className="homeexpense-table">
-            <thead>
-              <tr>
-                <th>Products</th>
-                <th>Quantity</th>
-                <th>Price</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
+      <div className="homeexpense-table-wrapper">
+        <table className="homeexpense-table">
+          <thead>
+            <tr>
+              <th>Products</th>
+              <th>Quantity</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
 
-            <tbody>
-              {allExpense.map((item) => {
-                return (
+          <tbody>
+            {allExpense.map((item) => {
+              return (
 
 
-                  <tr key={item.id} className="home-row">
+                <tr key={item.id} className="home-row">
 
-                    <td data-label="Products">
-                      <span className="home-row-date">
-                        {item.created_at &&
-                          new Date(item.created_at).toLocaleDateString("en-GB")}
+                  <td data-label="Products">
+                    <span className="home-row-date">
+                      {item.created_at &&
+                        new Date(item.created_at).toLocaleDateString("en-GB")}
+                    </span>
+
+                    <div className="home-product-box">
+                      <span className="home-product-val">
+                        {item.products}
                       </span>
+                    </div>
+                  </td>
 
-                      <div className="home-product-box">
-                        <span className="home-product-val">
-                          {item.products}
-                        </span>
-                      </div>
-                    </td>
+                  <td data-label="Quantity">{item.quantity}</td>
 
-                    <td data-label="Quantity">{item.quantity}</td>
+                  <td data-label="Price">{item.price}</td>
 
-                    <td data-label="Price">{item.price}</td>
+                  <td data-label="Actions">
+                    <div className="homeexpense-action-btns">
+                      <button
+                        type="button"
+                        className="homeexpense-edit-btn"
+                        onClick={() => handleEdit(item.id)}
+                      >
+                        Edit
+                      </button>
 
-                    <td data-label="Actions">
-                      <div className="homeexpense-action-btns">
-                        <button
-                          type="button"
-                          className="homeexpense-edit-btn"
-                          onClick={() => handleEdit(item.id)}
-                        >
-                          Edit
-                        </button>
+                      <button
+                        type="button"
+                        className="homeexpense-delete-btn"
+                        onClick={() => handleDelete(item.id)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
 
-                        <button
-                          type="button"
-                          className="homeexpense-delete-btn"
-                          onClick={() => handleDelete(item.id)}
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </td>
-
-                  </tr>
+                </tr>
 
 
 
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-
-        <footer className="homeexpense-footer">
-          <p>
-            Built by &ensp;
-            <a
-              href="https://shayan-ul-haq-portfolio.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Shayan Ul Haq
-            </a>
-          </p>
-
-          <button
-            type="button"
-            className="homeexpense-logout-btn"
-          // onClick={handleLogout}
-          >
-            Logout
-          </button>
-        </footer>
-
+              );
+            })}
+          </tbody>
+        </table>
       </div>
 
-      );
+      <footer className="homeexpense-footer">
+        <p>
+          Built by &ensp;
+          <a
+            href="https://shayan-ul-haq-portfolio.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Shayan Ul Haq
+          </a>
+        </p>
+
+        <button
+          type="button"
+          className="homeexpense-logout-btn"
+        onClick={handleLogout}
+        >
+          Logout
+        </button>
+      </footer>
+
+    </div>
+
+  );
 };
 
-      export default HomeExpense;
+export default HomeExpense;
