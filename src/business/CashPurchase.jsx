@@ -186,6 +186,14 @@ function CashPurchase() {
         doc.save("Cash-Purchase-Report.pdf");
     };
 
+    const handleLogout = async () => {
+        const { error } = await supabase.auth.signOut()
+        if (error) {
+            console.log(error);
+        }
+
+    }
+
 
     useEffect(() => {
         gettingCashPurchase();
@@ -343,7 +351,7 @@ function CashPurchase() {
                 <button
                     type="button"
                     className="cash-logout-btn"
-                    // onClick={handleLogout}
+                    onClick={handleLogout}
                 >
                     Logout
                 </button>

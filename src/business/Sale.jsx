@@ -213,6 +213,14 @@ function Sale() {
     };
 
 
+    const handleLogout = async () => {
+        const { error } = await supabase.auth.signOut()
+        if (error) {
+            console.log(error);
+        }
+
+    }
+
 
 
 
@@ -430,7 +438,7 @@ function Sale() {
                 <button
                     type="button"
                     className="sale-logout-btn"
-                    // onClick={handleLogout}
+                    onClick={handleLogout}
                 >
                     Logout
                 </button>

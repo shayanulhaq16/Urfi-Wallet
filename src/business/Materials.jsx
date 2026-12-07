@@ -168,49 +168,55 @@ function Materials() {
 
   const downloadPDF = () => {
 
-    if(!confirm("Download Raw Material Report")){
-            return;
-        }
+    if (!confirm("Download Raw Material Report")) {
+      return;
+    }
 
     const doc = new jsPDF();
 
     doc.text("Raw Materials Report", 14, 15);
 
     autoTable(doc, {
-        startY: 25,
-        head: [[
-            "Date",
-            "Supplier",
-            "Material",
-            "Quantity",
-            "Price",
-            "Previous",
-            "Total",
-            "Paid",
-            "Remaining"
-        ]],
-        body: allMaterials.map((item) => [
-            item.created_at
-                ? new Date(item.created_at).toLocaleDateString("en-GB")
-                : "",
-            item.supplier,
-            item.material,
-            item.quantity,
-            item.current_balance,
-            item.previous_balance,
-            Number(item.current_balance || 0) + Number(item.previous_balance || 0),
-            item.paid_amount,
-            (Number(item.current_balance || 0) + Number(item.previous_balance || 0)) -
-                Number(item.paid_amount || 0)
-        ]),
-        styles: { fontSize: 7 },
-        theme: "grid"
+      startY: 25,
+      head: [[
+        "Date",
+        "Supplier",
+        "Material",
+        "Quantity",
+        "Price",
+        "Previous",
+        "Total",
+        "Paid",
+        "Remaining"
+      ]],
+      body: allMaterials.map((item) => [
+        item.created_at
+          ? new Date(item.created_at).toLocaleDateString("en-GB")
+          : "",
+        item.supplier,
+        item.material,
+        item.quantity,
+        item.current_balance,
+        item.previous_balance,
+        Number(item.current_balance || 0) + Number(item.previous_balance || 0),
+        item.paid_amount,
+        (Number(item.current_balance || 0) + Number(item.previous_balance || 0)) -
+        Number(item.paid_amount || 0)
+      ]),
+      styles: { fontSize: 7 },
+      theme: "grid"
     });
 
     doc.save("Raw-Materials-Report.pdf");
-};
+  };
 
-  
+  const handleLogout = async () => {
+    const { error } = await supabase.auth.signOut()
+    if (error) {
+      console.log(error);
+    }
+
+  }
 
   useEffect(() => {
     gettingMaterialData()
@@ -225,7 +231,7 @@ function Materials() {
     setRemainingBalance(Number(totalBalance) - Number(paidAmount))
   }, [totalBalance, paidAmount])
 
- 
+
 
 
 
@@ -429,25 +435,25 @@ function Materials() {
       </div>
 
       <footer className="material-footer">
-  <p>
-    Built by &ensp;
-    <a
-      href="https://shayan-ul-haq-portfolio.vercel.app/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Shayan Ul Haq
-    </a>
-  </p>
+        <p>
+          Built by &ensp;
+          <a
+            href="https://shayan-ul-haq-portfolio.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Shayan Ul Haq
+          </a>
+        </p>
 
-  <button
-    type="button"
-    className="material-logout-btn"
-    // onClick={handleLogout}
-  >
-    Logout
-  </button>
-</footer>
+        <button
+          type="button"
+          className="material-logout-btn"
+          onClick={handleLogout}
+        >
+          Logout
+        </button>
+      </footer>
 
     </div>
   );
