@@ -162,6 +162,14 @@ function RestockNotes() {
         doc.save("Points-Notes-Report.pdf");
     };
 
+    const handleLogout = async () => {
+        const { error } = await supabase.auth.signOut()
+        if(error){
+            console.log(error);
+        }
+
+    }
+
     useEffect(() => {
         gettingData()
     }, [flag])
@@ -293,7 +301,7 @@ function RestockNotes() {
                 <button
                     type="button"
                     className="note-logout-btn"
-                // onClick={handleLogout}
+                    onClick={handleLogout}
                 >
                     Logout
                 </button>
